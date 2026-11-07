@@ -2349,27 +2349,27 @@ a {
 /* Page specific custom hero backgrounds - Natural color photography without blue tint */
 .inner-page-hero,
 .hero-about {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/about_hero_bg.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/about_hero_bg.webp');
 }
 
 .hero-products {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/products_hero_bg.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/products_hero_bg.webp');
 }
 
 .hero-gallery {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/gallery_hero_bg.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/gallery_hero_bg.webp');
 }
 
 .hero-contact {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/contact_hero_bg.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/contact_hero_bg.webp');
 }
 
 .hero-passenger {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/passenger_hero_bg.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('../assets/images/passenger_hero_bg.webp');
 }
 
 .hero-parking {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('../assets/images/car_parking_hero.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('../assets/images/car_parking_hero.webp');
 }
 
 .inner-page-hero h1 {
@@ -2588,7 +2588,7 @@ a {
 
 .hero-unique-right {
     flex: 0.45;
-    background-image: url('../assets/images/gallery/gal_10.jpeg');
+    background-image: url('../assets/images/gallery/gal_10.webp');
     background-size: cover;
     background-position: center;
     position: relative;
@@ -3382,7 +3382,7 @@ section { margin-bottom: 20px; }
     margin: 0;
 }
 
-/* Image Column (Right Side - mixphoto.png) */
+/* Image Column (Right Side - mixphoto.webp) */
 .philosophy-media-column {
     position: relative;
     width: 100%;

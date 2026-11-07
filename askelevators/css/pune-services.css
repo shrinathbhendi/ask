@@ -1,0 +1,329 @@
+/* ========================================================
+   ASK ELEVATORS - PUNE SERVICES & DEDICATED LANDING PAGES
+   Reference: Clean Boxed Layout with Action Buttons & Accordions
+   ======================================================== */
+
+.hl-page-wrap {
+    background: #f1f5f9;
+    padding: 40px 15px 70px;
+}
+
+.hl-main-card {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    padding: 35px 40px;
+}
+
+/* Top Hero Area */
+.hl-hero-grid {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 36px;
+    align-items: start;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.hl-hero-img-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hl-img-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.hl-img-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.hl-img-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.hl-btn-whatsapp {
+    background: #25D366;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(37, 211, 102, 0.25);
+}
+
+.hl-btn-whatsapp:hover {
+    background: #20bd5a;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.hl-btn-enquiry {
+    background: #1862F0;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(24, 98, 240, 0.25);
+}
+
+.hl-btn-enquiry:hover {
+    background: #104ec7;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Right Column Intro Text */
+.hl-hero-text-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.hl-title-primary {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.3px;
+}
+
+.hl-para {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.7;
+    margin: 0 0 14px 0;
+}
+
+/* Content Sections */
+.hl-sec-block {
+    padding: 26px 0 0;
+}
+
+.hl-sec-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 14px 0;
+    padding-left: 12px;
+    border-left: 3px solid #1862F0;
+    line-height: 1.3;
+}
+
+/* Bullet Points 2-Col Grid */
+.hl-points-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 36px;
+    margin-top: 12px;
+}
+
+.hl-points-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.hl-point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.hl-point-bullet {
+    color: #0f172a;
+    font-size: 16px;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.hl-point-content strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Three Pillars Box */
+.hl-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0 20px;
+}
+
+.hl-pillar-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.hl-pillar-card strong {
+    display: block;
+    color: #0f172a;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.hl-pillar-card span {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* FAQ Accordion matching reference */
+.hl-faq-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.hl-faq-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.hl-faq-btn {
+    width: 100%;
+    background: #f8fafc;
+    border: none;
+    padding: 12px 18px;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hl-faq-btn:hover {
+    background: #f1f5f9;
+    color: #1862F0;
+}
+
+.hl-faq-chevron {
+    font-size: 11px;
+    color: #64748b;
+    transition: transform 0.25s ease;
+}
+
+.hl-faq-card.open .hl-faq-chevron {
+    transform: rotate(180deg);
+}
+
+.hl-faq-card.open .hl-faq-btn {
+    background: #f1f5f9;
+    color: #1862F0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.hl-faq-panel {
+    display: none;
+    padding: 14px 18px 16px;
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.65;
+    background: #ffffff;
+}
+
+.hl-faq-card.open .hl-faq-panel {
+    display: block;
+}
+
+/* Breadcrumb Styling */
+.hl-breadcrumb-section {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 0;
+}
+
+.hl-breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-start;
+    margin: 0;
+}
+
+.hl-breadcrumb-link {
+    color: #64748b;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.hl-breadcrumb-link:hover {
+    color: #1862F0;
+}
+
+.hl-breadcrumb-sep {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.hl-breadcrumb-current {
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 850px) {
+    .hl-main-card {
+        padding: 24px 20px;
+    }
+    .hl-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .hl-hero-img-col {
+        max-width: 320px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    .hl-points-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .hl-pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}

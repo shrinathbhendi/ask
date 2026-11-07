@@ -449,6 +449,224 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.3 });
 
         counterElements.forEach(el => counterObserver.observe(el));
-    }
-});
+    }    // --- 11. PRODUCTS CAROUSEL (CONTINUOUS AUTO-SCROLL, DRAG-TO-SCROLL & BUTTONS) ---
+    const prodWrapper = document.getElementById('productsSliderWrapper');
+    const prodPrevBtn = document.getElementById('productSliderPrev');
+    const prodNextBtn = document.getElementById('productSliderNext');
 
+    if (prodWrapper) {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeftStart = 0;
+        let isDragging = false;
+        const dragThreshold = 5;
+        let isPaused = false;
+        let resumeTimeout = null;
+        let animationFrameId = null;
+
+        // Auto-scroll speed: 0.85px per frame (~50-60px per second)
+        const baseSpeed = 0.85;
+        let currentSpeed = baseSpeed;
+
+        function getCardStep() {
+            const card = prodWrapper.querySelector('.product-grid-card');
+            if (!card) return 320;
+            const group = card.closest('.products-marquee-group');
+            const gap = group ? (parseInt(window.getComputedStyle(group).gap) || 26) : 26;
+            return card.offsetWidth + gap;
+        }
+
+        function getLoopWidth() {
+            const firstGroup = prodWrapper.querySelector('.products-marquee-group');
+            return firstGroup ? firstGroup.offsetWidth : (prodWrapper.scrollWidth / 2);
+        }
+
+        // Continuous automatic scrolling via requestAnimationFrame
+        function autoScrollLoop() {
+            if (!isPaused && !isDown) {
+                const loopWidth = getLoopWidth();
+                prodWrapper.scrollLeft += currentSpeed;
+
+                // Seamless loop reset when passing first group
+                if (prodWrapper.scrollLeft >= loopWidth) {
+                    prodWrapper.scrollLeft -= loopWidth;
+                }
+            }
+            animationFrameId = requestAnimationFrame(autoScrollLoop);
+        }
+
+        // Start auto-scroll immediately
+        animationFrameId = requestAnimationFrame(autoScrollLoop);
+
+        function pauseTemporarily(delay = 2500) {
+            isPaused = true;
+            if (resumeTimeout) clearTimeout(resumeTimeout);
+            resumeTimeout = setTimeout(() => {
+                isPaused = false;
+            }, delay);
+        }
+
+        // Next Button Click
+        if (prodNextBtn) {
+            prodNextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                pauseTemporarily(3000);
+
+                const step = getCardStep();
+                const loopWidth = getLoopWidth();
+
+                if (prodWrapper.scrollLeft >= loopWidth) {
+                    prodWrapper.scrollLeft -= loopWidth;
+                }
+                prodWrapper.scrollBy({ left: step, behavior: 'smooth' });
+            });
+        }
+
+        // Prev Button Click
+        if (prodPrevBtn) {
+            prodPrevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                pauseTemporarily(3000);
+
+                const step = getCardStep();
+                const loopWidth = getLoopWidth();
+
+                // If near start, jump forward by loopWidth first then slide back
+                if (prodWrapper.scrollLeft < step) {
+                    prodWrapper.scrollLeft += loopWidth;
+                }
+                prodWrapper.scrollBy({ left: -step, behavior: 'smooth' });
+            });
+        }
+
+        // Mouse Drag to Scroll (Hold and move left/right)
+        prodWrapper.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            isDown = true;
+            isDragging = false;
+            startX = e.pageX;
+            scrollLeftStart = prodWrapper.scrollLeft;
+            prodWrapper.classList.add('is-dragging');
+            isPaused = true;
+            if (resumeTimeout) clearTimeout(resumeTimeout);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const delta = e.pageX - startX;
+            if (Math.abs(delta) > dragThreshold) {
+                isDragging = true;
+            }
+            prodWrapper.scrollLeft = scrollLeftStart - delta;
+
+            const loopWidth = getLoopWidth();
+            if (prodWrapper.scrollLeft >= loopWidth * 1.5) {
+                prodWrapper.scrollLeft -= loopWidth;
+                scrollLeftStart -= loopWidth;
+            } else if (prodWrapper.scrollLeft <= 0) {
+                prodWrapper.scrollLeft += loopWidth;
+                scrollLeftStart += loopWidth;
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDown) {
+                isDown = false;
+                prodWrapper.classList.remove('is-dragging');
+                if (isDragging) {
+                    pauseTemporarily(2000);
+                    setTimeout(() => {
+                        isDragging = false;
+                    }, 80);
+                } else {
+                    isPaused = false;
+                }
+            }
+        });
+
+        // Prevent accidental link clicks when dragging
+        prodWrapper.addEventListener('click', (e) => {
+            if (isDragging) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
+        // Touch Swipe (Mobile/Tablet)
+        prodWrapper.addEventListener('touchstart', (e) => {
+            isDown = true;
+            isDragging = false;
+            startX = e.touches[0].pageX;
+            scrollLeftStart = prodWrapper.scrollLeft;
+            isPaused = true;
+            if (resumeTimeout) clearTimeout(resumeTimeout);
+        }, { passive: true });
+
+        prodWrapper.addEventListener('touchmove', (e) => {
+            if (!isDown) return;
+            const delta = e.touches[0].pageX - startX;
+            if (Math.abs(delta) > dragThreshold) {
+                isDragging = true;
+            }
+            prodWrapper.scrollLeft = scrollLeftStart - delta;
+
+            const loopWidth = getLoopWidth();
+            if (prodWrapper.scrollLeft >= loopWidth * 1.5) {
+                prodWrapper.scrollLeft -= loopWidth;
+                scrollLeftStart -= loopWidth;
+            } else if (prodWrapper.scrollLeft <= 0) {
+                prodWrapper.scrollLeft += loopWidth;
+                scrollLeftStart += loopWidth;
+            }
+        }, { passive: true });
+
+        prodWrapper.addEventListener('touchend', () => {
+            isDown = false;
+            if (isDragging) {
+                pauseTemporarily(2000);
+                setTimeout(() => {
+                    isDragging = false;
+                }, 80);
+            } else {
+                isPaused = false;
+            }
+        });
+
+        // On mouse hover, gently glide at slow speed so it remains visibly scrolling
+        prodWrapper.addEventListener('mouseenter', () => {
+            if (!isDown) {
+                currentSpeed = 0.35;
+            }
+        });
+
+        prodWrapper.addEventListener('mouseleave', () => {
+            currentSpeed = baseSpeed;
+            if (!isDown && !resumeTimeout) {
+                isPaused = false;
+            }
+        });
+    }
+
+    // --- 13. LOCATIONS WE SERVE ACCORDION TOGGLE ---
+    document.querySelectorAll('.locations-toggle-bar').forEach(bar => {
+        bar.addEventListener('click', () => {
+            const wrapper = bar.closest('.locations-serve-wrapper');
+            if (!wrapper) return;
+            const card = wrapper.querySelector('.locations-serve-card');
+            const textSpan = bar.querySelector('.toggle-text');
+            const isCollapsed = bar.classList.toggle('collapsed');
+            
+            if (card) {
+                card.classList.toggle('collapsed', isCollapsed);
+            }
+            if (textSpan) {
+                textSpan.textContent = isCollapsed ? 'CLICK TO OPEN' : 'CLICK TO CLOSE';
+            }
+            bar.setAttribute('aria-expanded', !isCollapsed);
+        });
+    });
+
+});
