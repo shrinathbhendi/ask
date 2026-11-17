@@ -1,5 +1,5 @@
 /**
- * ASK ELEVATORS - PRODUCTS FILTER & SIDEBAR JS
+ * ASK ELEVATORS - PRODUCTS FILTER, PAGINATION & SIDEBAR JS
  */
 document.addEventListener('DOMContentLoaded', function () {
     const filterLinks = document.querySelectorAll('#product-filter a');
@@ -8,7 +8,120 @@ document.addEventListener('DOMContentLoaded', function () {
     const categoryTag = document.getElementById('category-tag');
     const categoryCount = document.getElementById('category-count');
 
+    // Pagination elements
+    const paginationWrapper = document.getElementById('product-pagination');
+    const paginationRange = document.getElementById('pagination-range');
+    const paginationTotal = document.getElementById('pagination-total');
+    const paginationPages = document.getElementById('pagination-pages');
+    const prevBtn = document.getElementById('pagination-prev');
+    const nextBtn = document.getElementById('pagination-next');
+
     if (!filterLinks.length || !productCards.length) return;
+
+    const ITEMS_PER_PAGE = 4;
+    let currentPage = 1;
+    let currentFilteredCards = [];
+
+    function renderPagination() {
+        const totalItems = currentFilteredCards.length;
+        const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE) || 1;
+
+        // Ensure currentPage is within bounds
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const endIndex = startIndex + ITEMS_PER_PAGE;
+
+        // Show/hide cards
+        productCards.forEach(card => {
+            card.style.display = 'none';
+        });
+
+        currentFilteredCards.forEach((card, index) => {
+            if (index >= startIndex && index < endIndex) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Update range and total counter text
+        if (paginationRange && paginationTotal) {
+            const startDisplay = totalItems === 0 ? 0 : startIndex + 1;
+            const endDisplay = Math.min(endIndex, totalItems);
+            paginationRange.textContent = `${startDisplay}–${endDisplay}`;
+            paginationTotal.textContent = totalItems;
+        }
+
+        // Render page number buttons
+        if (paginationPages) {
+            paginationPages.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.type = 'button';
+                pageBtn.className = `pagination-page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.setAttribute('aria-label', `Page ${i}`);
+                if (i === currentPage) {
+                    pageBtn.setAttribute('aria-current', 'page');
+                }
+
+                pageBtn.addEventListener('click', () => {
+                    if (currentPage !== i) {
+                        currentPage = i;
+                        renderPagination();
+                        scrollToGrid();
+                    }
+                });
+
+                paginationPages.appendChild(pageBtn);
+            }
+        }
+
+        // Update Prev / Next buttons
+        if (prevBtn) {
+            prevBtn.disabled = (currentPage === 1);
+        }
+        if (nextBtn) {
+            nextBtn.disabled = (currentPage === totalPages);
+        }
+
+        // Show or hide pagination wrapper
+        if (paginationWrapper) {
+            paginationWrapper.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+    }
+
+    function scrollToGrid() {
+        const contentElem = document.querySelector('.product-content');
+        if (contentElem) {
+            const yOffset = -90; // offset for sticky header
+            const y = contentElem.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPagination();
+                scrollToGrid();
+            }
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            const totalPages = Math.ceil(currentFilteredCards.length / ITEMS_PER_PAGE) || 1;
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderPagination();
+                scrollToGrid();
+            }
+        });
+    }
 
     function applyFilter(filterValue, linkElement) {
         // Update active class on sidebar
@@ -20,29 +133,22 @@ document.addEventListener('DOMContentLoaded', function () {
             if (matchingSidebar) matchingSidebar.classList.add('active');
         }
 
-        let visibleCount = 0;
-
-        // Filter cards
-        productCards.forEach(card => {
-            if (filterValue === 'all') {
-                card.style.display = 'flex';
-                visibleCount++;
-            } else {
-                if (card.getAttribute('data-category') === filterValue) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            }
+        // Filter cards matching the category
+        currentFilteredCards = Array.from(productCards).filter(card => {
+            if (filterValue === 'all') return true;
+            return card.getAttribute('data-category') === filterValue;
         });
+
+        // Reset to page 1 on filter change
+        currentPage = 1;
+        renderPagination();
 
         // Update header details
         if (categoryTitle && categoryTag && categoryCount) {
             if (filterValue === 'all') {
                 categoryTag.textContent = 'Complete Collection';
                 categoryTitle.textContent = 'All Products & Services';
-                categoryCount.textContent = `${visibleCount} Photo Designs`;
+                categoryCount.textContent = `${currentFilteredCards.length} Photo Designs`;
             } else {
                 const targetEl = linkElement || document.querySelector(`#product-filter a[data-filter="${filterValue}"]`);
                 const label = targetEl ? 
@@ -52,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
                               filterValue;
                 categoryTag.textContent = 'Specialized Solutions';
                 categoryTitle.textContent = label;
-                categoryCount.textContent = `${visibleCount} Photo Designs`;
+                categoryCount.textContent = `${currentFilteredCards.length} Photo Designs`;
             }
         }
     }
@@ -64,29 +170,34 @@ document.addEventListener('DOMContentLoaded', function () {
             const filterValue = this.getAttribute('data-filter') || 'all';
             applyFilter(filterValue, this);
 
-            // Update URL hash without jumping
-            if (history.pushState) {
-                history.pushState(null, null, `#${filterValue}`);
-            } else {
-                window.location.hash = filterValue;
+            // Keep address bar clean without '#' hash
+            if (window.location.hash && history.replaceState) {
+                history.replaceState(null, null, window.location.pathname + window.location.search);
             }
 
             // Mobile auto-scroll to results
             if (window.innerWidth <= 991) {
-                const gridElem = document.querySelector('.product-content');
-                if (gridElem) {
-                    gridElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                scrollToGrid();
             }
         });
     });
 
     function handleHash() {
-        const hash = window.location.hash ? window.location.hash.replace('#', '') : 'all';
-        const matchingLink = document.querySelector(`#product-filter a[data-filter="${hash}"]`) || 
-                             document.querySelector(`#product-filter a[data-filter="all"]`);
+        if (!window.location.hash) {
+            applyFilter('all', document.querySelector('#product-filter a[data-filter="all"]'));
+            return;
+        }
+        const hash = window.location.hash.replace('#', '');
+        const matchingLink = document.querySelector(`#product-filter a[data-filter="${hash}"]`);
         if (matchingLink) {
             applyFilter(hash, matchingLink);
+        } else {
+            applyFilter('all', document.querySelector('#product-filter a[data-filter="all"]'));
+        }
+
+        // Clean URL hash after handling initial anchor
+        if (history.replaceState) {
+            history.replaceState(null, null, window.location.pathname + window.location.search);
         }
     }
 
@@ -115,10 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 applyFilter(targetHash, matchingLink);
 
                 // Smooth scroll to product content
-                const contentElem = document.querySelector('.product-content');
-                if (contentElem) {
-                    contentElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                scrollToGrid();
 
                 // Close mobile menu if open
                 const navMenu = document.querySelector('.nav-menu');

@@ -167,6 +167,17 @@
 }
 
 /* --- Footer Brand & Map --- */
+.footer-logo-link {
+    display: inline-block;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-logo-link:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
 .footer-logo-img {
     height: 68px;
     margin-bottom: 16px;
@@ -2156,15 +2167,18 @@
 }
 
 .locations-serve-card {
-    max-width: 90%;
-    margin: 0 auto;
+    max-width: 860px;
+    margin: 22px auto 0;
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-top: none;
-    border-radius: 0 0 16px 16px;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
-    padding: 24px 36px 28px;
-    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    padding: 30px 48px 34px;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.3s ease, 
+                padding 0.3s ease, 
+                margin 0.3s ease,
+                border-color 0.3s ease;
     overflow: hidden;
     max-height: 800px;
 }
@@ -2172,9 +2186,16 @@
 .locations-serve-card.collapsed {
     max-height: 0 !important;
     opacity: 0 !important;
-    padding: 0 36px !important;
-    border: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border-color: transparent !important;
+    border-width: 0 !important;
     box-shadow: none !important;
+    pointer-events: none;
 }
 
 .locations-card-title {
@@ -2186,8 +2207,17 @@
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin-bottom: 18px;
-    padding-bottom: 6px;
+    margin-bottom: 24px;
+    padding-bottom: 0;
+}
+
+.locations-card-title svg path {
+    fill: #1862F0;
+}
+
+.locations-card-title svg circle {
+    fill: #FFFFFF;
+    stroke: #FFFFFF;
 }
 
 .locations-card-title span {
@@ -2197,7 +2227,8 @@
 .locations-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 50px;
+    column-gap: 50px;
+    row-gap: 0;
 }
 
 .locations-col {
@@ -2213,7 +2244,7 @@
     border-bottom: 1px solid #EEF2F6;
     color: #1E293B;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     transition: all 0.2s ease;
 }
@@ -2228,17 +2259,17 @@
     border-radius: 50%;
     background: #1862F0;
     flex-shrink: 0;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 .location-item:hover {
     color: #1862F0;
-    padding-left: 8px;
+    padding-left: 6px;
 }
 
 .location-item:hover .location-dot {
-    transform: scale(1.4);
-    background: #ED1C24;
+    transform: scale(1.3);
+    background: #1862F0;
 }
 
 @media (max-width: 768px) {
@@ -2248,8 +2279,20 @@
     }
 
     .locations-serve-card {
-        max-width: 96%;
-        padding: 20px 18px 24px;
+        max-width: 100%;
+        margin: 16px auto 0;
+        padding: 24px 20px 26px;
+        border-radius: 14px;
+    }
+
+    .locations-serve-card.collapsed {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .locations-card-title {
+        font-size: 16px;
+        margin-bottom: 18px;
     }
 
     .locations-toggle-bar {
@@ -2267,5 +2310,125 @@
     .location-item {
         font-size: 14px;
         padding: 11px 2px;
+    }
+}
+
+/* ==========================================================================
+   PRODUCTS NUMBERED PAGINATION (4 PRODUCTS PER PAGE)
+   ========================================================================== */
+.product-pagination-wrapper {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.pagination-info span {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #F8FAFC;
+    border-color: #1862F0;
+    color: #1862F0;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: #E2E8F0;
+}
+
+.pagination-pages {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination-page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.pagination-page-btn:hover:not(.active) {
+    background: #F1F5F9;
+    color: #1862F0;
+    border-color: #CBD5E1;
+}
+
+.pagination-page-btn.active {
+    background: #1862F0;
+    color: #FFFFFF;
+    border-color: #1862F0;
+    box-shadow: 0 4px 12px rgba(24, 98, 240, 0.25);
+    font-weight: 700;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .product-pagination-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+    }
+    .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .pagination-btn {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+    .pagination-page-btn {
+        min-width: 34px;
+        height: 34px;
+        font-size: 13px;
     }
 }
