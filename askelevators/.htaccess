@@ -1,0 +1,50 @@
+# ==============================================================================
+# ASK ELEVATORS - CANONICAL DOMAIN & SSL REDIRECT (.htaccess)
+# Enforces: https://askelevatorsco.com (Non-WWW Main Version)
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Redirect WWW to Non-WWW (e.g., https://www.askelevatorsco.com -> https://askelevatorsco.com)
+    RewriteCond %{HTTP_HOST} ^www\.askelevatorsco\.com$ [NC]
+    RewriteRule ^(.*)$ https://askelevatorsco.com/$1 [R=301,L]
+
+    # 2. Enforce HTTPS (redirect insecure http:// to https://)
+    RewriteCond %{HTTPS} !on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://askelevatorsco.com/$1 [R=301,L]
+
+    # 3. 301 Permanent Redirect for renamed URLs
+    RewriteRule ^car-parking-system\.html$ https://askelevatorsco.com/car-parking-systems-&-lifts.html [R=301,L,NE]
+    RewriteRule ^dumb-waiter\.html$ https://askelevatorsco.com/commercial-&-residential-dumbwaiters.html [R=301,L,NE]
+    RewriteRule ^escalators\.html$ https://askelevatorsco.com/commercial-escalators-&-moving-walkways.html [R=301,L,NE]
+    RewriteRule ^goods-lifts\.html$ https://askelevatorsco.com/industrial-goods-&-freight-elevators.html [R=301,L,NE]
+    RewriteRule ^hospital-lifts\.html$ https://askelevatorsco.com/hospital-&-stretcher-lifts.html [R=301,L,NE]
+    RewriteRule ^hydraulic-lifts\.html$ https://askelevatorsco.com/industrial-&-commercial-hydraulic-lifts.html [R=301,L,NE]
+    RewriteRule ^lift-maintenance\.html$ https://askelevatorsco.com/elevator-maintenance-&-amc-contracts.html [R=301,L,NE]
+    RewriteRule ^lift-modification\.html$ https://askelevatorsco.com/elevator-modernization-&-modification.html [R=301,L,NE]
+    RewriteRule ^lift-service\.html$ https://askelevatorsco.com/professional-lift-service-&-support.html [R=301,L,NE]
+    RewriteRule ^mrl-lifts\.html$ https://askelevatorsco.com/mrl-machine-room-less-elevators.html [R=301,L,NE]
+    RewriteRule ^parking-lifts\.html$ https://askelevatorsco.com/car-parking-systems-&-lifts.html [R=301,L,NE]
+    RewriteRule ^products\.html$ https://askelevatorsco.com/products-&-services.html [R=301,L,NE]
+    RewriteRule ^residential-lifts\.html$ https://askelevatorsco.com/residential-&-home-elevators.html [R=301,L,NE]
+</IfModule>
+
+# Browser Caching & Gzip Compression for Optimal Performance
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+</IfModule>
+
