@@ -2457,3 +2457,32 @@
         font-size: 13px;
     }
 }
+
+/* Footer Bottom Centered & Stacked Vertically */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-top: 24px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 14px !important;
+}
+
+.footer-bottom p {
+    margin: 0 !important;
+}
+
+.footer-bottom a {
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+}
+
+.footer-bottom a:hover {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
