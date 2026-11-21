@@ -187,17 +187,14 @@ document.addEventListener('DOMContentLoaded', function () {
             applyFilter('all', document.querySelector('#product-filter a[data-filter="all"]'));
             return;
         }
-        const hash = window.location.hash.replace('#', '');
+        let hash = window.location.hash.replace('#', '');
+        if (hash === 'car-parking') hash = 'parking';
         const matchingLink = document.querySelector(`#product-filter a[data-filter="${hash}"]`);
         if (matchingLink) {
             applyFilter(hash, matchingLink);
+            setTimeout(scrollToGrid, 120);
         } else {
             applyFilter('all', document.querySelector('#product-filter a[data-filter="all"]'));
-        }
-
-        // Clean URL hash after handling initial anchor
-        if (history.replaceState) {
-            history.replaceState(null, null, window.location.pathname + window.location.search);
         }
     }
 
