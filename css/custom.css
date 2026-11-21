@@ -2506,3 +2506,59 @@
     color: #ffffff !important;
     text-decoration: underline !important;
 }
+
+/* ==========================================================================
+   INNER PAGE HERO CLEARANCE (PREVENT NAVBAR FROM HIDING BREADCRUMBS)
+   ========================================================================== */
+.inner-page-hero,
+.hero-about,
+.hero-products,
+.hero-gallery,
+.hero-contact,
+.hero-passenger,
+.hero-parking {
+    min-height: 440px !important;
+    height: auto !important;
+    max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin-top: -180px !important;
+    padding-top: 225px !important;
+    padding-bottom: 50px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+.inner-page-hero .container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.inner-page-hero .breadcrumb-box {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    margin-top: 5px !important;
+    margin-bottom: 18px !important;
+}
+
+@media (max-width: 768px) {
+    .inner-page-hero,
+    .hero-about,
+    .hero-products,
+    .hero-gallery,
+    .hero-contact,
+    .hero-passenger,
+    .hero-parking {
+        min-height: 350px !important;
+        height: auto !important;
+        padding-top: 185px !important;
+        padding-bottom: 40px !important;
+        justify-content: flex-start !important;
+    }
+}

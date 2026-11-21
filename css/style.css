@@ -2392,12 +2392,14 @@ a {
    INNER PAGE HERO SECTIONS
 ========================================= */
 .inner-page-hero {
-    min-height: 50vh;
+    min-height: 440px;
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
     margin-top: -180px !important;
-    padding-top: 180px !important;
-    padding-bottom: 60px;
+    padding-top: 225px !important;
+    padding-bottom: 50px;
     background-size: cover;
     background-position: center;
     color: var(--white);
