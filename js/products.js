@@ -212,6 +212,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 const targetHash = href.split('#')[1] || 'all';
                 e.preventDefault();
 
+                this.blur();
+                if (document.activeElement) document.activeElement.blur();
+
+                // Force hide the dropdown immediately so it disappears behind
+                const menu = this.closest('.nav-dropdown-menu');
+                if (menu) {
+                    menu.classList.add('dropdown-force-hide');
+                    setTimeout(() => {
+                        menu.classList.remove('dropdown-force-hide');
+                    }, 350);
+                }
+
                 if (window.location.hash !== `#${targetHash}`) {
                     if (history.pushState) {
                         history.pushState(null, null, `#${targetHash}`);

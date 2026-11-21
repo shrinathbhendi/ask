@@ -121,6 +121,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- 3.1 NAVBAR DROPDOWN INTERACTIONS (DESKTOP & MOBILE) ---
+    const dropdownContainers = document.querySelectorAll('.nav-item-dropdown');
+    dropdownContainers.forEach(container => {
+        // When mouse leaves dropdown container, blur any active element so it never stays open
+        container.addEventListener('mouseleave', () => {
+            if (document.activeElement && container.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        });
+    });
+
+    // Close and immediately hide dropdown when clicking any item inside it
+    document.querySelectorAll('.nav-dropdown-menu a').forEach(dropLink => {
+        dropLink.addEventListener('click', () => {
+            dropLink.blur();
+            if (document.activeElement) document.activeElement.blur();
+
+            const menu = dropLink.closest('.nav-dropdown-menu');
+            const parentDropdown = dropLink.closest('.nav-item-dropdown');
+            if (menu) {
+                menu.classList.add('dropdown-force-hide');
+                setTimeout(() => {
+                    menu.classList.remove('dropdown-force-hide');
+                }, 350);
+            }
+            if (parentDropdown) {
+                parentDropdown.classList.remove('mobile-open');
+            }
+        });
+    });
+
+    // Close any focused nav link if clicking anywhere outside the navbar dropdown
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-item-dropdown')) {
+            if (document.activeElement && document.activeElement.closest('.nav-item-dropdown')) {
+                document.activeElement.blur();
+            }
+        }
+    });
+
     // --- 4. FORM VALIDATION ---
     const enquiryForm = document.getElementById('enquiry-form');
     if (enquiryForm) {
