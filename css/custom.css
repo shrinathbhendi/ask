@@ -2517,7 +2517,7 @@
 .hero-contact,
 .hero-passenger,
 .hero-parking {
-    min-height: 440px !important;
+    min-height: 420px !important;
     height: auto !important;
     max-height: none !important;
     display: flex !important;
@@ -2525,8 +2525,8 @@
     align-items: center !important;
     justify-content: flex-start !important;
     margin-top: -180px !important;
-    padding-top: 225px !important;
-    padding-bottom: 50px !important;
+    padding-top: 205px !important;
+    padding-bottom: 45px !important;
     box-sizing: border-box !important;
     text-align: center !important;
 }
@@ -2543,8 +2543,8 @@
     display: flex !important;
     justify-content: flex-start !important;
     text-align: left !important;
-    margin-top: 5px !important;
-    margin-bottom: 18px !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
 }
 
 @media (max-width: 768px) {
@@ -2555,9 +2555,9 @@
     .hero-contact,
     .hero-passenger,
     .hero-parking {
-        min-height: 350px !important;
+        min-height: 330px !important;
         height: auto !important;
-        padding-top: 185px !important;
+        padding-top: 170px !important;
         padding-bottom: 40px !important;
         justify-content: flex-start !important;
     }
