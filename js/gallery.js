@@ -6,6 +6,34 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterLinks = document.querySelectorAll('#gallery-filter a');
     const galleryItems = document.querySelectorAll('#gallery-grid .masonry-item');
 
+    let visibleItems = [];
+    let currentIndex = 0;
+
+    function updateVisibleItems() {
+        visibleItems = Array.from(galleryItems).filter(item => {
+            return !item.classList.contains('is-hidden') && 
+                   !item.classList.contains('gallery-hidden') &&
+                   item.style.display !== 'none';
+        });
+    }
+
+    function applyGalleryFilter(filterValue) {
+        galleryItems.forEach(item => {
+            const itemCat = item.getAttribute('data-category');
+            if (filterValue === 'all' || itemCat === filterValue) {
+                item.classList.remove('is-hidden');
+                item.classList.remove('gallery-hidden');
+                item.style.removeProperty('display');
+                item.classList.add('active');
+            } else {
+                item.classList.add('is-hidden');
+                item.classList.add('gallery-hidden');
+                item.style.setProperty('display', 'none', 'important');
+            }
+        });
+        updateVisibleItems();
+    }
+
     if (filterLinks.length > 0 && galleryItems.length > 0) {
         filterLinks.forEach(link => {
             link.addEventListener('click', function (e) {
@@ -13,17 +41,24 @@ document.addEventListener('DOMContentLoaded', function () {
                 filterLinks.forEach(l => l.classList.remove('active'));
                 this.classList.add('active');
 
-                const filterValue = this.getAttribute('data-filter');
-
-                galleryItems.forEach(item => {
-                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
+                const filterValue = this.getAttribute('data-filter') || 'all';
+                applyGalleryFilter(filterValue);
             });
         });
+
+        // Initialize visible items
+        updateVisibleItems();
+
+        // Support direct hash linking (e.g. gallery.html#capsule)
+        const initialHash = (window.location.hash || '').replace('#', '');
+        if (initialHash) {
+            const matchingTab = document.querySelector(`#gallery-filter a[data-filter="${initialHash}"]`);
+            if (matchingTab) {
+                filterLinks.forEach(l => l.classList.remove('active'));
+                matchingTab.classList.add('active');
+                applyGalleryFilter(initialHash);
+            }
+        }
     }
 
     // --- 2. GALLERY LIGHTBOX MODAL ---
@@ -34,13 +69,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeBtn = document.getElementById('lightbox-close');
     const prevBtn = document.getElementById('lightbox-prev');
     const nextBtn = document.getElementById('lightbox-next');
-
-    let visibleItems = [];
-    let currentIndex = 0;
-
-    function updateVisibleItems() {
-        visibleItems = Array.from(galleryItems).filter(item => item.style.display !== 'none');
-    }
 
     function openLightbox(index) {
         updateVisibleItems();
@@ -78,7 +106,9 @@ document.addEventListener('DOMContentLoaded', function () {
         item.addEventListener('click', function () {
             updateVisibleItems();
             const index = visibleItems.indexOf(this);
-            openLightbox(index >= 0 ? index : 0);
+            if (index >= 0) {
+                openLightbox(index);
+            }
         });
     });
 

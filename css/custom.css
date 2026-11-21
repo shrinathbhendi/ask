@@ -368,6 +368,21 @@
     transform: translateZ(0) !important;
 }
 
+/* Gallery Filtering - Ensure hidden masonry items are hidden despite any important display rule */
+.masonry-item.is-hidden,
+.masonry-item.gallery-hidden,
+.masonry-item[style*="display: none"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    pointer-events: none !important;
+}
+
 .masonry-item:hover {
     transform: translateY(-4px) !important;
     box-shadow: 0 14px 30px rgba(15, 23, 42, 0.15) !important;
