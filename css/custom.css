@@ -9,6 +9,26 @@
     align-items: center;
 }
 
+.top-bar-left a,
+.tb-phone,
+.tb-email {
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease, opacity 0.2s ease !important;
+    cursor: pointer;
+}
+
+.top-bar-left a:hover,
+.tb-phone:hover,
+.tb-email:hover {
+    color: #38bdf8 !important;
+    text-decoration: underline !important;
+}
+
+.tb-marquee-track:hover {
+    animation-play-state: paused;
+}
+
 .tb-social-link {
     color: #ffffff;
     transition: color 0.3s ease;
