@@ -1095,18 +1095,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (slides.length === 0) return;
 
         let currentIndex = 0;
+        let direction = 1; // 1 = forward, -1 = backward
         let timer = null;
         const intervalTime = 5000;
 
         function goToSlide(index) {
-            if (index < 0) {
-                currentIndex = slides.length - 1;
-            } else if (index >= slides.length) {
-                currentIndex = 0;
-            } else {
-                currentIndex = index;
-            }
-
+            currentIndex = index;
             track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
 
             dots.forEach((dot, i) => {
@@ -1115,17 +1109,49 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        function autoStep() {
+            if (direction === 1) {
+                if (currentIndex >= slides.length - 1) {
+                    // Reached the end: don't come back from start; start from that end and go backward
+                    direction = -1;
+                    goToSlide(currentIndex - 1);
+                } else {
+                    goToSlide(currentIndex + 1);
+                }
+            } else {
+                if (currentIndex <= 0) {
+                    // Reached the start: start from that and go forward
+                    direction = 1;
+                    goToSlide(currentIndex + 1);
+                } else {
+                    goToSlide(currentIndex - 1);
+                }
+            }
+        }
+
         function nextSlide() {
-            goToSlide(currentIndex + 1);
+            if (currentIndex >= slides.length - 1) {
+                direction = -1;
+                goToSlide(currentIndex - 1);
+            } else {
+                direction = 1;
+                goToSlide(currentIndex + 1);
+            }
         }
 
         function prevSlide() {
-            goToSlide(currentIndex - 1);
+            if (currentIndex <= 0) {
+                direction = 1;
+                goToSlide(currentIndex + 1);
+            } else {
+                direction = -1;
+                goToSlide(currentIndex - 1);
+            }
         }
 
         function startAutoPlay() {
             stopAutoPlay();
-            timer = setInterval(nextSlide, intervalTime);
+            timer = setInterval(autoStep, intervalTime);
         }
 
         function stopAutoPlay() {
@@ -1151,6 +1177,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         dots.forEach((dot, index) => {
             dot.addEventListener('click', () => {
+                if (index === slides.length - 1) {
+                    direction = -1;
+                } else if (index === 0) {
+                    direction = 1;
+                }
                 goToSlide(index);
                 startAutoPlay();
             });
