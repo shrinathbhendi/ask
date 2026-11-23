@@ -322,10 +322,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function validatePhone(isLive = false) {
             if (!phoneInput) return true;
-            const val = phoneInput.value.trim();
-            if (!val) {
+            const rawVal = phoneInput.value;
+            const digitsOnly = rawVal.replace(/\D/g, '').slice(0, 10);
+
+            // If raw input contained non-digits (words, letters, symbols)
+            if (/\D/.test(rawVal)) {
+                phoneInput.value = digitsOnly;
+                setFieldError(phoneInput, phoneError, 'Words and symbols are not allowed. Please enter 10 numbers only.');
+                shakeField(phoneInput);
+                return false;
+            }
+
+            if (!digitsOnly) {
                 if (!isLive) {
-                    setFieldError(phoneInput, phoneError, 'Please enter your Phone Number.');
+                    setFieldError(phoneInput, phoneError, 'Please enter your 10-digit phone number.');
                     shakeField(phoneInput);
                     return false;
                 }
@@ -333,10 +343,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return false;
             }
 
-            const digitsOnly = val.replace(/\D/g, '');
-            if (digitsOnly.length < 10) {
+            if (digitsOnly.length !== 10) {
                 if (!isLive) {
-                    setFieldError(phoneInput, phoneError, 'Please enter a valid phone number (at least 10 digits).');
+                    setFieldError(phoneInput, phoneError, 'Phone number must be exactly 10 digits.');
                     shakeField(phoneInput);
                     return false;
                 }
@@ -360,10 +369,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 return false;
             }
 
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
             if (!emailRegex.test(val)) {
                 if (!isLive) {
-                    setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+                    let msg = 'Please enter a valid email address (e.g. name@example.com).';
+                    if (!val.includes('@')) {
+                        msg = 'Email must contain an "@" symbol (e.g. name@gmail.com).';
+                    } else if (!val.includes('.') || val.endsWith('.')) {
+                        msg = 'Email must contain a valid domain (e.g. name@gmail.com).';
+                    }
+                    setFieldError(emailInput, emailError, msg);
                     shakeField(emailInput);
                     return false;
                 }
@@ -414,19 +429,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (phoneInput) {
             phoneInput.addEventListener('input', () => {
-                if (phoneError && phoneError.classList.contains('visible')) validatePhone(true);
+                const raw = phoneInput.value;
+                const digits = raw.replace(/\D/g, '').slice(0, 10);
+                if (raw !== digits) {
+                    phoneInput.value = digits;
+                    setFieldError(phoneInput, phoneError, 'Words and symbols are not allowed. Please enter 10 numbers only.');
+                    shakeField(phoneInput);
+                    return;
+                }
+                if (digits.length === 10) {
+                    clearFieldError(phoneInput, phoneError);
+                } else if (phoneError && phoneError.classList.contains('visible')) {
+                    setFieldError(phoneInput, phoneError, `Phone number must be exactly 10 digits (${digits.length}/10 entered).`);
+                }
             });
+
+            phoneInput.addEventListener('paste', () => {
+                setTimeout(() => {
+                    const raw = phoneInput.value;
+                    const digits = raw.replace(/\D/g, '').slice(0, 10);
+                    if (raw !== digits) {
+                        phoneInput.value = digits;
+                        setFieldError(phoneInput, phoneError, 'Words and symbols were removed. Please enter 10 numbers only.');
+                        shakeField(phoneInput);
+                    } else if (digits.length === 10) {
+                        clearFieldError(phoneInput, phoneError);
+                    } else {
+                        setFieldError(phoneInput, phoneError, 'Phone number must be exactly 10 digits.');
+                        shakeField(phoneInput);
+                    }
+                }, 15);
+            });
+
             phoneInput.addEventListener('blur', () => {
-                if (phoneInput.value.trim()) validatePhone(false);
+                if (phoneInput.value.trim()) {
+                    validatePhone(false);
+                }
             });
         }
 
         if (emailInput) {
             emailInput.addEventListener('input', () => {
-                if (emailError && emailError.classList.contains('visible')) validateEmail(true);
+                const val = emailInput.value.trim();
+                const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                if (emailError && emailError.classList.contains('visible')) {
+                    if (emailRegex.test(val)) {
+                        clearFieldError(emailInput, emailError);
+                    }
+                }
             });
+
+            emailInput.addEventListener('paste', () => {
+                setTimeout(() => {
+                    validateEmail(false);
+                }, 15);
+            });
+
             emailInput.addEventListener('blur', () => {
-                if (emailInput.value.trim()) validateEmail(false);
+                if (emailInput.value.trim()) {
+                    validateEmail(false);
+                }
             });
         }
 
