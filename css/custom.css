@@ -3946,3 +3946,18 @@ body.product-drawer-open {
         justify-content: center;
     }
 }
+
+
+.hl-content-h2,
+h2.hl-content-h2 {
+    display: inline !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: 400 !important;
+    color: inherit !important;
+    line-height: inherit !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    letter-spacing: inherit !important;
+}

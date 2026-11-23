@@ -140,17 +140,18 @@
     margin: 0 0 14px 0;
 }
 
-.hl-content-h2 {
-    display: inline;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: 400;
-    color: inherit;
-    line-height: inherit;
-    margin: 0;
-    padding: 0;
-    border: none;
-    letter-spacing: inherit;
+.hl-content-h2,
+h2.hl-content-h2 {
+    display: inline !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: 400 !important;
+    color: inherit !important;
+    line-height: inherit !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    letter-spacing: inherit !important;
 }
 
 /* Content Sections */
