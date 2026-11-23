@@ -239,38 +239,264 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (enquiryForm) {
+        const nameInput = document.getElementById('name');
+        const phoneInput = document.getElementById('phone');
+        const emailInput = document.getElementById('email');
+        const reqSelect = document.getElementById('requirement');
+        const msgTextarea = document.getElementById('message');
+
+        const nameError = document.getElementById('nameError');
+        const phoneError = document.getElementById('phoneError');
+        const emailError = document.getElementById('emailError');
+        const reqError = document.getElementById('requirementError');
+        const msgError = document.getElementById('messageError');
+
+        function setFieldError(input, errorEl, message) {
+            if (!input) return;
+            input.classList.add('input-error');
+            if (errorEl) {
+                const textSpan = errorEl.querySelector('.error-text') || errorEl;
+                if (message) textSpan.textContent = message;
+                errorEl.classList.add('visible');
+            }
+        }
+
+        function clearFieldError(input, errorEl) {
+            if (!input) return;
+            input.classList.remove('input-error', 'input-shake');
+            if (errorEl) {
+                errorEl.classList.remove('visible');
+            }
+        }
+
+        function shakeField(input) {
+            if (!input) return;
+            input.classList.remove('input-shake');
+            void input.offsetWidth; // trigger reflow
+            input.classList.add('input-shake');
+        }
+
+        function validateName(isLive = false) {
+            if (!nameInput) return true;
+            const rawVal = nameInput.value;
+            const trimmed = rawVal.trim();
+
+            if (!trimmed) {
+                if (!isLive) {
+                    setFieldError(nameInput, nameError, 'Please enter your Full Name.');
+                    shakeField(nameInput);
+                    return false;
+                }
+                clearFieldError(nameInput, nameError);
+                return false;
+            }
+
+            // Strictly check for letters and spaces only: reject numbers or special characters
+            const hasNumbers = /[0-9]/.test(rawVal);
+            const hasSpecialChars = /[^A-Za-z\s'.-]/.test(rawVal);
+
+            if (hasNumbers || hasSpecialChars) {
+                let msg = 'Please enter letters only. Numbers and special characters are not allowed.';
+                if (hasNumbers && !hasSpecialChars) {
+                    msg = 'Numbers are not allowed in Full Name. Please use letters only.';
+                } else if (hasSpecialChars && !hasNumbers) {
+                    msg = 'Special characters are not allowed in Full Name. Please use letters only.';
+                }
+                setFieldError(nameInput, nameError, msg);
+                shakeField(nameInput);
+                return false;
+            }
+
+            if (trimmed.length < 2) {
+                if (!isLive) {
+                    setFieldError(nameInput, nameError, 'Name must be at least 2 characters.');
+                    shakeField(nameInput);
+                    return false;
+                }
+                return false;
+            }
+
+            clearFieldError(nameInput, nameError);
+            return true;
+        }
+
+        function validatePhone(isLive = false) {
+            if (!phoneInput) return true;
+            const val = phoneInput.value.trim();
+            if (!val) {
+                if (!isLive) {
+                    setFieldError(phoneInput, phoneError, 'Please enter your Phone Number.');
+                    shakeField(phoneInput);
+                    return false;
+                }
+                clearFieldError(phoneInput, phoneError);
+                return false;
+            }
+
+            const digitsOnly = val.replace(/\D/g, '');
+            if (digitsOnly.length < 10) {
+                if (!isLive) {
+                    setFieldError(phoneInput, phoneError, 'Please enter a valid phone number (at least 10 digits).');
+                    shakeField(phoneInput);
+                    return false;
+                }
+                return false;
+            }
+
+            clearFieldError(phoneInput, phoneError);
+            return true;
+        }
+
+        function validateEmail(isLive = false) {
+            if (!emailInput) return true;
+            const val = emailInput.value.trim();
+            if (!val) {
+                if (!isLive) {
+                    setFieldError(emailInput, emailError, 'Please enter your Email Address.');
+                    shakeField(emailInput);
+                    return false;
+                }
+                clearFieldError(emailInput, emailError);
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(val)) {
+                if (!isLive) {
+                    setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+                    shakeField(emailInput);
+                    return false;
+                }
+                return false;
+            }
+
+            clearFieldError(emailInput, emailError);
+            return true;
+        }
+
+        function validateRequirement(isLive = false) {
+            if (!reqSelect) return true;
+            if (!reqSelect.value) {
+                if (!isLive) {
+                    setFieldError(reqSelect, reqError, 'Please select a requirement or service.');
+                    shakeField(reqSelect);
+                    return false;
+                }
+                return false;
+            }
+            clearFieldError(reqSelect, reqError);
+            return true;
+        }
+
+        function validateMessage(isLive = false) {
+            if (!msgTextarea) return true;
+            if (!msgTextarea.value.trim()) {
+                if (!isLive) {
+                    setFieldError(msgTextarea, msgError, 'Please describe your requirement in the message.');
+                    shakeField(msgTextarea);
+                    return false;
+                }
+                clearFieldError(msgTextarea, msgError);
+                return false;
+            }
+            clearFieldError(msgTextarea, msgError);
+            return true;
+        }
+
+        // Live input & paste listeners for immediate feedback
+        if (nameInput) {
+            nameInput.addEventListener('input', () => validateName(true));
+            nameInput.addEventListener('paste', () => setTimeout(() => validateName(true), 15));
+            nameInput.addEventListener('blur', () => {
+                if (nameInput.value.trim()) validateName(false);
+            });
+        }
+
+        if (phoneInput) {
+            phoneInput.addEventListener('input', () => {
+                if (phoneError && phoneError.classList.contains('visible')) validatePhone(true);
+            });
+            phoneInput.addEventListener('blur', () => {
+                if (phoneInput.value.trim()) validatePhone(false);
+            });
+        }
+
+        if (emailInput) {
+            emailInput.addEventListener('input', () => {
+                if (emailError && emailError.classList.contains('visible')) validateEmail(true);
+            });
+            emailInput.addEventListener('blur', () => {
+                if (emailInput.value.trim()) validateEmail(false);
+            });
+        }
+
+        if (reqSelect) {
+            reqSelect.addEventListener('change', () => validateRequirement(true));
+        }
+
+        if (msgTextarea) {
+            msgTextarea.addEventListener('input', () => {
+                if (msgError && msgError.classList.contains('visible')) validateMessage(true);
+            });
+        }
+
         enquiryForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const name = (document.getElementById('name') ? document.getElementById('name').value : '').trim();
-            const phone = (document.getElementById('phone') ? document.getElementById('phone').value : '').trim();
-            const email = (document.getElementById('email') ? document.getElementById('email').value : '').trim();
-            const req = (document.getElementById('requirement') ? document.getElementById('requirement').value : '').trim();
-            const msg = (document.getElementById('message') ? document.getElementById('message').value : '').trim();
+            const isNameValid = validateName(false);
+            const isPhoneValid = validatePhone(false);
+            const isEmailValid = validateEmail(false);
+            const isReqValid = validateRequirement(false);
+            const isMsgValid = validateMessage(false);
 
-            if (name && phone && email && req && msg) {
-                const btn = enquiryForm.querySelector('button[type="submit"]');
-                let originalHTML = '';
-                if (btn) {
-                    originalHTML = btn.innerHTML;
-                    btn.innerHTML = '<span>Submitted ✓</span>';
-                    btn.style.background = '#10b981';
-                    btn.disabled = true;
-                }
-
-                enquiryForm.reset();
-
-                // Trigger popup
-                showSuccessPopup();
-
-                setTimeout(() => {
-                    if (btn) {
-                        btn.innerHTML = originalHTML;
-                        btn.style.background = '';
-                        btn.disabled = false;
-                    }
-                }, 3000);
+            if (!isNameValid) {
+                nameInput.focus();
+                return;
             }
+            if (!isPhoneValid) {
+                phoneInput.focus();
+                return;
+            }
+            if (!isEmailValid) {
+                emailInput.focus();
+                return;
+            }
+            if (!isReqValid) {
+                reqSelect.focus();
+                return;
+            }
+            if (!isMsgValid) {
+                msgTextarea.focus();
+                return;
+            }
+
+            // All validations passed!
+            const btn = enquiryForm.querySelector('button[type="submit"]');
+            let originalHTML = '';
+            if (btn) {
+                originalHTML = btn.innerHTML;
+                btn.innerHTML = '<span>Submitted ✓</span>';
+                btn.style.background = '#10b981';
+                btn.disabled = true;
+            }
+
+            enquiryForm.reset();
+            clearFieldError(nameInput, nameError);
+            clearFieldError(phoneInput, phoneError);
+            clearFieldError(emailInput, emailError);
+            clearFieldError(reqSelect, reqError);
+            clearFieldError(msgTextarea, msgError);
+
+            // Trigger popup
+            showSuccessPopup();
+
+            setTimeout(() => {
+                if (btn) {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }
+            }, 3000);
         });
     }
 
