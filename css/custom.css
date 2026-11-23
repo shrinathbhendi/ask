@@ -2217,21 +2217,7 @@
 }
 
 .locations-bar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-.locations-bar-right .toggle-icon {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.locations-toggle-bar.collapsed .locations-bar-right .toggle-icon {
-    transform: rotate(180deg);
+    display: none !important;
 }
 
 .locations-serve-card {
