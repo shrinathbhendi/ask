@@ -1079,4 +1079,115 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+
+    // --- 14. CLIENT REVIEWS CAROUSEL ---
+    function initReviewsCarousel() {
+        const track = document.getElementById('reviewsTrack');
+        if (!track) return;
+
+        const slides = Array.from(track.querySelectorAll('.review-slide'));
+        const dotsContainer = document.getElementById('reviewsDots');
+        const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.review-dot')) : [];
+        const prevBtn = document.querySelector('.review-carousel-arrow.prev');
+        const nextBtn = document.querySelector('.review-carousel-arrow.next');
+        const wrapper = document.querySelector('.reviews-carousel-wrapper');
+
+        if (slides.length === 0) return;
+
+        let currentIndex = 0;
+        let timer = null;
+        const intervalTime = 5000;
+
+        function goToSlide(index) {
+            if (index < 0) {
+                currentIndex = slides.length - 1;
+            } else if (index >= slides.length) {
+                currentIndex = 0;
+            } else {
+                currentIndex = index;
+            }
+
+            track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+                dot.setAttribute('aria-current', i === currentIndex ? 'true' : 'false');
+            });
+        }
+
+        function nextSlide() {
+            goToSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentIndex - 1);
+        }
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            timer = setInterval(nextSlide, intervalTime);
+        }
+
+        function stopAutoPlay() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                startAutoPlay();
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                startAutoPlay();
+            });
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                startAutoPlay();
+            });
+        });
+
+        if (wrapper) {
+            wrapper.addEventListener('mouseenter', stopAutoPlay);
+            wrapper.addEventListener('mouseleave', startAutoPlay);
+
+            let startX = 0;
+            let diffX = 0;
+            wrapper.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                stopAutoPlay();
+            }, { passive: true });
+
+            wrapper.addEventListener('touchmove', (e) => {
+                diffX = e.touches[0].clientX - startX;
+            }, { passive: true });
+
+            wrapper.addEventListener('touchend', () => {
+                if (Math.abs(diffX) > 40) {
+                    if (diffX < 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+                diffX = 0;
+                startAutoPlay();
+            });
+        }
+
+        goToSlide(0);
+        startAutoPlay();
+    }
+
+    initReviewsCarousel();
+
 });
