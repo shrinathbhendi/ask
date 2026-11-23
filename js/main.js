@@ -161,32 +161,114 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 4. FORM VALIDATION ---
+    // --- 4. FORM VALIDATION & POPUP ---
     const enquiryForm = document.getElementById('enquiry-form');
+
+    function closeSuccessPopup() {
+        const popup = document.getElementById('submitSuccessPopup');
+        if (popup) {
+            popup.classList.remove('active');
+            popup.setAttribute('aria-hidden', 'true');
+        }
+    }
+
+    function showSuccessPopup() {
+        let popup = document.getElementById('submitSuccessPopup');
+        if (!popup) {
+            popup = document.createElement('div');
+            popup.className = 'submit-success-popup-backdrop';
+            popup.id = 'submitSuccessPopup';
+            popup.setAttribute('role', 'dialog');
+            popup.setAttribute('aria-modal', 'true');
+            popup.setAttribute('aria-labelledby', 'submitSuccessTitle');
+            popup.innerHTML = `
+                <div class="submit-success-popup-box">
+                    <button type="button" class="submit-popup-close-btn" id="submitPopupCloseBtn" aria-label="Close popup">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="submit-popup-icon-wrap">
+                        <div class="submit-popup-icon-circle">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="submit-popup-title" id="submitSuccessTitle">Submit successfully</h3>
+                    <p class="submit-popup-desc">Thank you! Your message has been sent successfully. Our team will contact you shortly.</p>
+                    <button type="button" class="submit-popup-ok-btn" id="submitPopupOkBtn">OK</button>
+                </div>
+            `;
+            document.body.appendChild(popup);
+        }
+
+        popup.classList.add('active');
+        popup.setAttribute('aria-hidden', 'false');
+
+        // Bind events if not already bound
+        const closeBtn = popup.querySelector('#submitPopupCloseBtn');
+        const okBtn = popup.querySelector('#submitPopupOkBtn');
+        if (closeBtn && !closeBtn.dataset.bound) {
+            closeBtn.dataset.bound = 'true';
+            closeBtn.addEventListener('click', closeSuccessPopup);
+        }
+        if (okBtn && !okBtn.dataset.bound) {
+            okBtn.dataset.bound = 'true';
+            okBtn.addEventListener('click', closeSuccessPopup);
+        }
+        if (!popup.dataset.bound) {
+            popup.dataset.bound = 'true';
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) closeSuccessPopup();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && popup.classList.contains('active')) {
+                    closeSuccessPopup();
+                }
+            });
+        }
+
+        // Auto close after 5 seconds
+        setTimeout(() => {
+            if (popup.classList.contains('active')) {
+                closeSuccessPopup();
+            }
+        }, 5000);
+    }
+
     if (enquiryForm) {
         enquiryForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const email = document.getElementById('email').value;
-            const req = document.getElementById('requirement').value;
-            const msg = document.getElementById('message').value;
+            const name = (document.getElementById('name') ? document.getElementById('name').value : '').trim();
+            const phone = (document.getElementById('phone') ? document.getElementById('phone').value : '').trim();
+            const email = (document.getElementById('email') ? document.getElementById('email').value : '').trim();
+            const req = (document.getElementById('requirement') ? document.getElementById('requirement').value : '').trim();
+            const msg = (document.getElementById('message') ? document.getElementById('message').value : '').trim();
 
             if (name && phone && email && req && msg) {
-                const btn = enquiryForm.querySelector('button');
-                const originalText = btn.textContent;
-
-                btn.textContent = 'Message Sent Successfully!';
-                btn.style.backgroundColor = '#25D366';
-                btn.style.borderColor = '#25D366';
+                const btn = enquiryForm.querySelector('button[type="submit"]');
+                let originalHTML = '';
+                if (btn) {
+                    originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<span>Submitted ✓</span>';
+                    btn.style.background = '#10b981';
+                    btn.disabled = true;
+                }
 
                 enquiryForm.reset();
 
+                // Trigger popup
+                showSuccessPopup();
+
                 setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.backgroundColor = '';
-                    btn.style.borderColor = '';
+                    if (btn) {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                    }
                 }, 3000);
             }
         });

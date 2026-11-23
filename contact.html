@@ -15,7 +15,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/hero-update.css?v=17">
-    <link rel="stylesheet" href="css/custom.css?v=33">
+    <link rel="stylesheet" href="css/custom.css?v=34">
     <link rel="stylesheet" href="css/navbar.css?v=15">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
@@ -404,6 +404,28 @@
             </iframe>
         </section>
 
+        <!-- SUBMIT SUCCESS POPUP MODAL -->
+        <div class="submit-success-popup-backdrop" id="submitSuccessPopup" role="dialog" aria-modal="true" aria-labelledby="submitSuccessTitle" aria-hidden="true">
+            <div class="submit-success-popup-box">
+                <button type="button" class="submit-popup-close-btn" id="submitPopupCloseBtn" aria-label="Close popup">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="submit-popup-icon-wrap">
+                    <div class="submit-popup-icon-circle">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="submit-popup-title" id="submitSuccessTitle">Submit successfully</h3>
+                <p class="submit-popup-desc">Thank you for contacting ASK Elevators. Your message has been received successfully, and our team will get in touch with you shortly.</p>
+                <button type="button" class="submit-popup-ok-btn" id="submitPopupOkBtn">OK</button>
+            </div>
+        </div>
+
 
     </main>
 
@@ -492,7 +514,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=6"></script>
+    <script src="js/main.js?v=7"></script>
 </body>
 
 </html>
