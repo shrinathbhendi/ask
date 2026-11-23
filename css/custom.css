@@ -3555,3 +3555,40 @@ body.product-drawer-open {
         padding: 11px 14px !important;
     }
 }
+/* Review Us on Google Footer Button */
+.footer-review-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    font-family: inherit;
+    padding: 11px 22px !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    margin-top: 16px !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+    transition: all 0.25s ease !important;
+    line-height: 1.2 !important;
+    width: fit-content !important;
+}
+
+.footer-review-btn:hover {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5) !important;
+}
+
+.footer-review-btn:active {
+    transform: translateY(0) !important;
+}
+
+.footer-review-star {
+    width: 20px !important;
+    height: 20px !important;
+    flex-shrink: 0 !important;
+}
