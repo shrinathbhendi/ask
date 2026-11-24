@@ -562,6 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mainImg) {
         mainImg.src = prod.image;
         mainImg.alt = `${prod.title} - ASK Elevators`;
+        mainImg.title = `${prod.title} - ASK Elevators`;
     }
     if (pillDesign) pillDesign.textContent = prod.design;
     if (pillType) pillType.textContent = prod.type;
@@ -619,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
             relatedContainer.innerHTML = related.map(rel => `
                 <div class="product-two-card">
                     <div class="product-two-img-box">
-                        <img src="${rel.image}" alt="${rel.title} - ASK Elevators">
+                        <img src="${rel.image}" alt="${rel.title} - ASK Elevators" title="${rel.title} - ASK Elevators">
                         <div class="product-two-design-pill"><span class="dot"></span> ${rel.design}</div>
                         <div class="product-two-type-pill">${rel.type}</div>
                     </div>

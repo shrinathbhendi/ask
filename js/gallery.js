@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (img && lightboxImg) {
             lightboxImg.src = img.src;
             lightboxImg.alt = img.alt || '';
+            lightboxImg.title = img.title || img.alt || '';
         }
         if (lightboxTitle) lightboxTitle.textContent = title ? title.textContent : '';
         if (lightboxDesc) lightboxDesc.textContent = desc ? desc.textContent : '';
