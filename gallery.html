@@ -13,10 +13,66 @@
     <link rel="icon" type="image/webp" href="assets/images/fevicon.webp">
     <link rel="apple-touch-icon" href="assets/images/fevicon.webp">
     <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/hero-update.css?v=18">
-    <link rel="stylesheet" href="css/custom.css?v=39">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/hero-update.css?v=19">
+    <link rel="stylesheet" href="css/custom.css?v=40">
     <link rel="stylesheet" href="css/navbar.css?v=15">
+    <style>
+        /* Robust Gallery Grid Override - Fills 3 balanced columns with zero right-side blank space */
+        #gallery-grid.masonry-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 24px !important;
+            width: 100% !important;
+            margin: 30px auto 0 auto !important;
+            padding: 0 !important;
+            column-count: auto !important;
+        }
+        #gallery-grid .masonry-item {
+            display: block !important;
+            width: 100% !important;
+            height: 310px !important;
+            margin: 0 !important;
+            break-inside: auto !important;
+            position: relative !important;
+            border-radius: 18px !important;
+            overflow: hidden !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+        }
+        #gallery-grid .masonry-item.is-hidden,
+        #gallery-grid .masonry-item.gallery-hidden,
+        #gallery-grid .masonry-item[style*="display: none"] {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+        #gallery-grid .masonry-item img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            display: block !important;
+            border-radius: 18px !important;
+        }
+        @media (max-width: 991px) {
+            #gallery-grid.masonry-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 18px !important;
+                column-count: auto !important;
+            }
+        }
+        @media (max-width: 579px) {
+            #gallery-grid.masonry-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+                column-count: auto !important;
+            }
+        }
+    </style>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
@@ -76,14 +132,14 @@
             <div class="tb-marquee-track">
                 <div class="tb-marquee-content">
                     <div class="top-bar-left">
-                        <a href="mailto:sbhalerao6728@gmail.com" class="tb-email">sbhalerao6728@gmail.com</a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sbhalerao6728@gmail.com" target="_blank" rel="noopener noreferrer" class="tb-email">sbhalerao6728@gmail.com</a>
                         <span class="tb-divider">|</span>
                         <a href="tel:+919960000228" class="tb-phone">+91 9960000228</a>
                     </div>
                 </div>
                 <div class="tb-marquee-content" aria-hidden="true">
                     <div class="top-bar-left">
-                        <a href="mailto:sbhalerao6728@gmail.com" class="tb-email">sbhalerao6728@gmail.com</a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sbhalerao6728@gmail.com" target="_blank" rel="noopener noreferrer" class="tb-email">sbhalerao6728@gmail.com</a>
                         <span class="tb-divider">|</span>
                         <a href="tel:+919960000228" class="tb-phone">+91 9960000228</a>
                     </div>
@@ -124,7 +180,7 @@
                         <div class="nav-dropdown-divider"></div>
                         <div class="nav-dropdown-grid">
                             <div class="nav-dropdown-col">
-                                <a href="products-&-services.html#passenger">
+                                <a href="passenger-lifts.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -134,7 +190,7 @@
                                     </div>
                                     <span>Passenger Lifts</span>
                                 </a>
-                                <a href="products-&-services.html#mrl">
+                                <a href="mrl-machine-room-less-elevators.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -144,7 +200,7 @@
                                     </div>
                                     <span>M.R.L Elevators</span>
                                 </a>
-                                <a href="products-&-services.html#residential">
+                                <a href="residential-&-home-elevators.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -153,7 +209,7 @@
                                     </div>
                                     <span>Residential Lifts</span>
                                 </a>
-                                <a href="products-&-services.html#hydraulic">
+                                <a href="industrial-&-commercial-hydraulic-lifts.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -162,7 +218,7 @@
                                     </div>
                                     <span>Hydraulic Lifts</span>
                                 </a>
-                                <a href="products-&-services.html#goods">
+                                <a href="industrial-goods-&-freight-elevators.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -172,7 +228,7 @@
                                     </div>
                                     <span>Goods Lifts</span>
                                 </a>
-                                <a href="products-&-services.html#hospital">
+                                <a href="hospital-&-stretcher-lifts.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -183,7 +239,7 @@
                                 </a>
                             </div>
                             <div class="nav-dropdown-col">
-                                <a href="products-&-services.html#parking">
+                                <a href="car-parking-systems-&-lifts.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -193,7 +249,7 @@
                                     </div>
                                     <span>Car Parking System</span>
                                 </a>
-                                <a href="products-&-services.html#escalators">
+                                <a href="commercial-escalators-&-moving-walkways.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -202,7 +258,7 @@
                                     </div>
                                     <span>Escalators</span>
                                 </a>
-                                <a href="products-&-services.html#dumbwaiter">
+                                <a href="commercial-&-residential-dumbwaiters.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -212,7 +268,7 @@
                                     </div>
                                     <span>Dumb Waiter</span>
                                 </a>
-                                <a href="products-&-services.html#service">
+                                <a href="professional-lift-service-&-support.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -222,7 +278,7 @@
                                     </div>
                                     <span>Lift Service</span>
                                 </a>
-                                <a href="products-&-services.html#modification">
+                                <a href="elevator-modernization-&-modification.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -234,7 +290,7 @@
                                     </div>
                                     <span>Lift Modification</span>
                                 </a>
-                                <a href="products-&-services.html#maintenance">
+                                <a href="elevator-maintenance-&-amc-contracts.html">
                                     <div class="nav-dropdown-icon">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2">
@@ -289,14 +345,14 @@
             <div class="container gallery-filter-container">
                 <div class="product-filter-wrapper reveal" style="margin-top: 15px; margin-bottom: 40px;">
                     <ul class="product-horizontal-filter" id="gallery-filter">
-                        <li><a href="#" data-filter="all" class="active">All Photos</a></li>
-                        <li><a href="#" data-filter="passenger">Passenger Lifts</a></li>
-                        <li><a href="#" data-filter="capsule">Capsule & Glass</a></li>
-                        <li><a href="#" data-filter="cabins">Cabins & Doors</a></li>
-                        <li><a href="#" data-filter="mrl">M.R.L & Residential</a></li>
-                        <li><a href="#" data-filter="goods">Goods & Hospital</a></li>
-                        <li><a href="#" data-filter="escalators">Escalators</a></li>
-                        <li><a href="#" data-filter="installation">AMC & Installation</a></li>
+                        <li><a href="javascript:void(0)" data-filter="all" class="active">All Photos</a></li>
+                        <li><a href="javascript:void(0)" data-filter="passenger">Passenger Lifts</a></li>
+                        <li><a href="javascript:void(0)" data-filter="capsule">Capsule & Glass</a></li>
+                        <li><a href="javascript:void(0)" data-filter="cabins">Cabins & Doors</a></li>
+                        <li><a href="javascript:void(0)" data-filter="mrl">M.R.L & Residential</a></li>
+                        <li><a href="javascript:void(0)" data-filter="goods">Goods & Hospital</a></li>
+                        <li><a href="javascript:void(0)" data-filter="escalators">Escalators</a></li>
+                        <li><a href="javascript:void(0)" data-filter="installation">AMC & Installation</a></li>
                     </ul>
                 </div>
             </div>
@@ -402,13 +458,30 @@
                         </div>
                     </div>
 
-                    <!-- Gal 3: Panoramic Capsule -->
+                    <!-- Gal 3: Smart Access & Touch COP Panels -->
+                    <div class="masonry-item reveal" data-category="cabins">
+                        <img src="assets/images/gallery/gal_3.webp" alt="Elevator Smart Access & Touch COP Panels" title="Elevator Smart Access & Touch COP Panels" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Cabins & Doors</span>
+                            <h4>Smart Access & Touch COP</h4>
+                            <p>Biometric fingerprint access, RFID key card security, and modern LED push buttons.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- True Panoramic Glass Capsule Lift -->
                     <div class="masonry-item reveal" data-category="capsule">
-                        <img src="assets/images/gallery/gal_3.webp" alt="Panoramic Glass Capsule Lift" title="Panoramic Glass Capsule Lift" loading="lazy">
+                        <img src="assets/images/products/capsule-panoramic-lift-ask-elevators.webp" alt="Capsule Panoramic Glass Elevator" title="Capsule Panoramic Glass Elevator" loading="lazy">
                         <div class="masonry-overlay">
                             <span class="gallery-cat-badge">Capsule Lift</span>
                             <h4>Panoramic Glass Capsule</h4>
-                            <p>Architectural glass elevator providing 360-degree panoramic views.</p>
+                            <p>Architectural glass elevator providing 360-degree panoramic sightseeing views.</p>
                             <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.5">
                                     <circle cx="11" cy="11" r="8"></circle>
@@ -882,6 +955,227 @@
                         </div>
                     </div>
 
+
+                    <!-- Dual Capsule Panoramic Elevator -->
+                    <div class="masonry-item reveal" data-category="capsule">
+                        <img src="assets/images/products/skyscraper-dual-capsule-lift-ask-elevators.webp" alt="Dual Capsule Panoramic Elevator" title="Dual Capsule Panoramic Elevator" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Capsule Lift</span>
+                            <h4>Dual Facade Capsule Lifts</h4>
+                            <p>High-speed panoramic glass lifts operating along external architectural facade.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Hotel Atrium Glass Capsule -->
+                    <div class="masonry-item reveal" data-category="capsule">
+                        <img src="assets/images/products/prod_hotel_landing.webp" alt="Hotel Atrium Capsule Landing" title="Hotel Atrium Capsule Landing" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Capsule Lift</span>
+                            <h4>Hotel Atrium Capsule Landing</h4>
+                            <p>Luxury glass elevator landing zone inside high-end hospitality atrium.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Deluxe Passenger Elevator Cabin -->
+                    <div class="masonry-item reveal" data-category="passenger">
+                        <img src="assets/images/products/passenger-lift-ask-elevators.webp" alt="Deluxe Passenger Elevator Cabin" title="Deluxe Passenger Elevator Cabin" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Passenger Lift</span>
+                            <h4>Deluxe Stainless & Wood Cabin</h4>
+                            <p>Hairline stainless steel and warm timber interior finish for corporate complexes.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Bungalow Glass Home Lift -->
+                    <div class="masonry-item reveal" data-category="mrl">
+                        <img src="assets/images/products/residential-home-lift-ask-elevators.webp" alt="Bungalow Glass Home Lift" title="Bungalow Glass Home Lift" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Residential</span>
+                            <h4>Bungalow Glass Home Lift</h4>
+                            <p>Compact glass home elevator tailored for private residences and villas.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Villa Designer Home Lift -->
+                    <div class="masonry-item reveal" data-category="mrl">
+                        <img src="assets/images/products/villa-designer-lift-ask-elevators.webp" alt="Villa Designer Home Lift" title="Villa Designer Home Lift" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Residential</span>
+                            <h4>Villa Designer Home Lift</h4>
+                            <p>Warm wood finish and ambient lighting for luxury duplex homes.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Gearless MRL Traction Elevator -->
+                    <div class="masonry-item reveal" data-category="mrl">
+                        <img src="assets/images/products/mrl-lift-ask-elevators.webp" alt="Gearless MRL Traction Elevator" title="Gearless MRL Traction Elevator" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">M.R.L Lift</span>
+                            <h4>Eco Gearless MRL Elevator</h4>
+                            <p>Machine room-less permanent magnet synchronous motor installation.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Medical Bed Stretcher Lift -->
+                    <div class="masonry-item reveal" data-category="goods">
+                        <img src="assets/images/products/hospital-stretcher-lift-ask-elevators.webp" alt="Medical Bed Stretcher Lift" title="Medical Bed Stretcher Lift" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Hospital Lift</span>
+                            <h4>Hospital Stretcher Elevator</h4>
+                            <p>Smooth jerk-free deep cabin elevator compliant with healthcare standards.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Heavy Hydraulic Cargo Elevator -->
+                    <div class="masonry-item reveal" data-category="goods">
+                        <img src="assets/images/products/heavy-hydraulic-lift-ask-elevators.webp" alt="Heavy Hydraulic Cargo Elevator" title="Heavy Hydraulic Cargo Elevator" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Goods Lift</span>
+                            <h4>Industrial Hydraulic Ram Lift</h4>
+                            <p>High-tonnage hydraulic goods lift for industrial logistics and warehouses.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Commercial Atrium Escalator -->
+                    <div class="masonry-item reveal" data-category="escalators">
+                        <img src="assets/images/products/commercial-escalator-ask-elevators.webp" alt="Commercial Atrium Escalator" title="Commercial Atrium Escalator" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Escalators</span>
+                            <h4>Commercial Atrium Escalator</h4>
+                            <p>Heavy-duty commercial escalator installed in modern commercial center.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Public Transit Moving Walkway -->
+                    <div class="masonry-item reveal" data-category="escalators">
+                        <img src="assets/images/products/prod_mall_escalator.webp" alt="Public Transit Moving Walkway" title="Public Transit Moving Walkway" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Escalators</span>
+                            <h4>High-Flow Mall Escalator</h4>
+                            <p>High-capacity inclined moving walks and escalators for commercial pedestrian flow.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Certified Preventive AMC Maintenance -->
+                    <div class="masonry-item reveal" data-category="installation">
+                        <img src="assets/images/products/lift-maintenance-amc-ask-elevators.webp" alt="Certified Preventive AMC Maintenance" title="Certified Preventive AMC Maintenance" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">AMC & Maintenance</span>
+                            <h4>Certified Preventive AMC</h4>
+                            <p>Regular multi-point safety testing and precision lubrication service.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- 24/7 Rapid Breakdown Response -->
+                    <div class="masonry-item reveal" data-category="installation">
+                        <img src="assets/images/products/lift-repair-service-ask-elevators.webp" alt="24/7 Breakdown Rapid Response Lift Repair" title="24/7 Breakdown Rapid Response Lift Repair" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">AMC & Maintenance</span>
+                            <h4>24/7 Rapid Breakdown Response</h4>
+                            <p>Dedicated diagnostic response team resolving vertical transit technical faults.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
+
+                    <!-- Bespoke Luxury Cabin -->
+                    <div class="masonry-item reveal" data-category="cabins">
+                        <img src="assets/images/products/designer-elevator-cabin-ask-elevators.webp" alt="Designer Elevator Cabin Interior" title="Designer Elevator Cabin Interior" loading="lazy">
+                        <div class="masonry-overlay">
+                            <span class="gallery-cat-badge">Cabins & Doors</span>
+                            <h4>Bespoke Luxury Cabin</h4>
+                            <p>Custom architectural etching and premium recessed LED mood illumination.</p>
+                            <span class="zoom-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg> Click to View</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -919,7 +1213,85 @@
 
     <!-- FOOTER INJECT CONTAINER -->
     <div id="footer-placeholder">
-        <footer class="footer">
+                <!-- ==================== LOCATION WE SERVE SECTION ==================== -->
+        <section class="locations-serve-section">
+            <div class="container">
+                <div class="locations-serve-wrapper" id="locationsServeWrapper">
+                    <button type="button" class="locations-toggle-bar collapsed" id="locationsToggleBtn"
+                        aria-expanded="false">
+                        <div class="locations-bar-left">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>LOCATION WE SERVE</span>
+                        </div>
+                    </button>
+
+                    <div class="locations-serve-card collapsed" id="locationsServeCard">
+                        <div class="locations-card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1862F0"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>PUNE</span>
+                        </div>
+
+                        <div class="locations-grid">
+                            <div class="locations-col">
+                                <a href="home-lifts-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Home Lifts</span>
+                                </a>
+                                <a href="hospital-lifts-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Hospital Lifts</span>
+                                </a>
+                                <a href="goods-lifts-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Goods Lifts</span>
+                                </a>
+                                <a href="hydraulic-lifts-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Hydraulic Lifts</span>
+                                </a>
+                                <a href="passenger-lifts-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Passenger Lifts</span>
+                                </a>
+                            </div>
+
+                            <div class="locations-col">
+                                <a href="car-lifts-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Car Lifts</span>
+                                </a>
+                                <a href="lift-maintenance-services-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Lift Maintenance Services</span>
+                                </a>
+                                <a href="lift-repair-services-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Lift Repair Services</span>
+                                </a>
+                                <a href="stack-parking-system-manufacturer-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Stack Parking Systems</span>
+                                </a>
+                                <a href="lift-modernization-services-in-pune.html" class="location-item">
+                                    <span class="location-dot"></span>
+                                    <span class="location-text">Lift Modernization Services</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <footer class="footer">
             <div class="container">
                 <div class="footer-grid">
                     <div class="footer-brand">
@@ -949,58 +1321,72 @@
                         </ul>
                     </div>
 
-                    <div class="footer-col">
-                        <h4>Products</h4>
-                        <ul>
-                            <li><a href="passenger-lifts.html">Passenger Lifts</a></li>
-                            <li><a href="car-parking-systems-&-lifts.html">Car Parking System</a></li>
-                            <li><a href="mrl-machine-room-less-elevators.html">M.R.L Lifts</a></li>
-                            <li><a href="residential-&-home-elevators.html">Residential Lifts</a></li>
-                            <li><a href="hospital-&-stretcher-lifts.html">Hospital Lifts</a></li>
-                            <li><a href="commercial-escalators-&-moving-walkways.html">Escalators</a></li>
-                        </ul>
-                    </div>
 
-                    <div class="footer-col">
-                        <h4>Contact Us</h4>
-                        <ul class="footer-col-contact">
-                            <li>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                                <span>Sr No. 43, Krupa Sindhu Apartment, Dhayari, Pune 411041</span>
-                            </li>
-                            <li>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path
-                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                                    </path>
-                                </svg>
-                                <span><a href="tel:+919960000228">+91 9960000228</a><br><a href="tel:+919511733376">+91
-                                        9511733376</a></span>
-                            </li>
-                            <li>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path
-                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                    </path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                </svg>
-                                <a href="mailto:sbhalerao6728@gmail.com">sbhalerao6728@gmail.com</a>
-                            </li>
-                        </ul>
-                        <div class="footer-map-box">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2883.05608383864!2d73.8145011!3d18.4412526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc29510f04a83c9%3A0x271bf932f8c58b2!2sAsk%20Elevators!5e1!3m2!1sen!2sin!4v1793689455593!5m2!1sen!2sin"
-                                class="footer-map-iframe" style="border:0;" allowfullscreen="" loading="lazy"
-                                referrerpolicy="strict-origin-when-cross-origin">
-                            </iframe>
+                                    <div class="footer-col footer-col-info">
+                    <h4>Contact Info</h4>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#00A8FF" aria-hidden="true">
+                                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.57 3.9c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.52c0-.55-.45-1-.99-1z"/>
+                            </svg>
+                        </div>
+                        <div class="footer-contact-details">
+                            <a href="tel:+919960000228">+91 9960000228</a>
+                            <a href="tel:+919511733376">+91 9511733376</a>
                         </div>
                     </div>
+                    <div class="footer-contact-divider"></div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#00A8FF" aria-hidden="true">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </div>
+                        <div class="footer-contact-details">
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sbhalerao6728@gmail.com" target="_blank" rel="noopener noreferrer">sbhalerao6728@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="footer-contact-divider"></div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#00A8FF" aria-hidden="true">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="footer-contact-details">
+                            <span>Sr No. 43, Krupa Sindhu Apartment, Dhayari, Pune 411041</span>
+                        </div>
+                    </div>
+                </div>
+
+                                <div class="footer-col footer-col-map">
+                    <h4>Location Map</h4>
+                    <div class="footer-map-container">
+                        <a href="https://maps.google.com/?cid=176132499322984626" target="_blank" rel="noopener noreferrer" class="footer-map-card" title="View ASK Elevators on Google Maps">
+                            <div class="footer-map-card-pin">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="#EA4335" aria-hidden="true">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="footer-map-card-info">
+                                <div class="footer-map-company">ASK Elevators</div>
+                                <div class="footer-map-address">Sr No. 43, Krupa Sindhu Apartment, Dhayari, Pune 411041</div>
+                            </div>
+                            <div class="footer-map-card-btn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </div>
+                        </a>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2883.05608383864!2d73.8145011!3d18.4412526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc29510f04a83c9%3A0x271bf932f8c58b2!2sAsk%20Elevators!5e1!3m2!1sen!2sin!4v1793689455593!5m2!1sen!2sin"
+                            class="footer-map-iframe" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin" title="ASK Elevators Location Map">
+                        </iframe>
+                    </div>
+                </div>
                 </div>
 
                 <div class="footer-bottom">

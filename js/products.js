@@ -187,7 +187,12 @@ document.addEventListener('DOMContentLoaded', function () {
             applyFilter('all', document.querySelector('#product-filter a[data-filter="all"]'));
             return;
         }
-        let hash = window.location.hash.replace('#', '');
+                let hash = window.location.hash.replace('#', '');
+        if (hash) {
+            if (history.replaceState) {
+                history.replaceState(null, null, window.location.pathname + window.location.search);
+            }
+        }
         if (hash === 'car-parking') hash = 'parking';
         const matchingLink = document.querySelector(`#product-filter a[data-filter="${hash}"]`);
         if (matchingLink) {
@@ -224,12 +229,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     }, 350);
                 }
 
-                if (window.location.hash !== `#${targetHash}`) {
-                    if (history.pushState) {
-                        history.pushState(null, null, `#${targetHash}`);
-                    } else {
-                        window.location.hash = targetHash;
-                    }
+                // Keep URL clean without appending '#' hash
+                if (window.location.hash && history.replaceState) {
+                    history.replaceState(null, null, window.location.pathname + window.location.search);
                 }
                 const matchingLink = document.querySelector(`#product-filter a[data-filter="${targetHash}"]`);
                 applyFilter(targetHash, matchingLink);
