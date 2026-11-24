@@ -1,5 +1,5 @@
 # ==============================================================================
-# ASK ELEVATORS - CANONICAL DOMAIN & SSL REDIRECT (.htaccess)
+# ASK ELEVATORS - CANONICAL DOMAIN, SSL & 404 REDIRECT (.htaccess)
 # Enforces: https://askelevatorsco.com (Non-WWW Main Version)
 # ==============================================================================
 
@@ -30,7 +30,15 @@
     RewriteRule ^parking-lifts\.html$ https://askelevatorsco.com/car-parking-systems-&-lifts.html [R=301,L,NE]
     RewriteRule ^products\.html$ https://askelevatorsco.com/products-&-services.html [R=301,L,NE]
     RewriteRule ^residential-lifts\.html$ https://askelevatorsco.com/residential-&-home-elevators.html [R=301,L,NE]
+
+    # 4. Redirect ANY non-existent page/file (wrong URL like /jskskldlld) to Home Page
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^.*$ https://askelevatorsco.com/ [R=301,L]
 </IfModule>
+
+# Fallback ErrorDocument 404: Redirect directly to Home Page
+ErrorDocument 404 https://askelevatorsco.com/
 
 # Browser Caching & Gzip Compression for Optimal Performance
 <IfModule mod_expires.c>
@@ -47,4 +55,3 @@
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
 </IfModule>
-
