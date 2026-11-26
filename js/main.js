@@ -37,8 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Automatically add reveal class to all sections for animation
     document.querySelectorAll('section').forEach(sec => {
-        if (sec.classList.contains('products-section') || 
-            sec.classList.contains('product-details-section') || 
+        if (sec.classList.contains('products-section') ||
+            sec.classList.contains('product-details-section') ||
             sec.classList.contains('products')) {
             sec.classList.add('active');
             return;
@@ -502,8 +502,38 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        enquiryForm.addEventListener('submit', (e) => {
+        let isEnquirySubmitting = false;
+
+        function showEnquiryErrorBanner(msg) {
+            let banner = document.getElementById('enquiryFormErrorBanner');
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'enquiryFormErrorBanner';
+                banner.className = 'crm-error-banner';
+                banner.setAttribute('role', 'alert');
+                const submitBtn = enquiryForm.querySelector('button[type="submit"]');
+                if (submitBtn && submitBtn.parentNode) {
+                    submitBtn.parentNode.insertBefore(banner, submitBtn);
+                } else {
+                    enquiryForm.appendChild(banner);
+                }
+            }
+            banner.textContent = msg;
+            banner.classList.add('visible');
+        }
+
+        function hideEnquiryErrorBanner() {
+            const banner = document.getElementById('enquiryFormErrorBanner');
+            if (banner) {
+                banner.classList.remove('visible');
+                banner.textContent = '';
+            }
+        }
+
+        enquiryForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (isEnquirySubmitting) return;
+            hideEnquiryErrorBanner();
 
             const isNameValid = validateName(false);
             const isPhoneValid = validatePhone(false);
@@ -532,49 +562,74 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // All validations passed!
+            if (!window.MindAxisCRM) {
+                showEnquiryErrorBanner('Unable to submit your enquiry at the moment. Please try again.');
+                return;
+            }
+
             const btn = enquiryForm.querySelector('button[type="submit"]');
-            let originalHTML = '';
+            const originalHTML = btn ? btn.innerHTML : '';
+            isEnquirySubmitting = true;
             if (btn) {
-                originalHTML = btn.innerHTML;
-                btn.innerHTML = '<span>Submitted ✓</span>';
-                btn.style.background = '#10b981';
+                btn.innerHTML = '<span>Submitting...</span>';
                 btn.disabled = true;
             }
 
-            enquiryForm.reset();
-            clearFieldError(nameInput, nameError);
-            clearFieldError(phoneInput, phoneError);
-            clearFieldError(emailInput, emailError);
-            clearFieldError(reqSelect, reqError);
-            clearFieldError(msgTextarea, msgError);
+            const selectedOption = reqSelect && reqSelect.options[reqSelect.selectedIndex];
+            const requirementLabel = selectedOption ? selectedOption.textContent.trim() : (reqSelect ? reqSelect.value : '');
 
-            // Trigger popup
-            showSuccessPopup();
+            try {
+                await window.MindAxisCRM.submitWebsiteEnquiry({
+                    name: nameInput.value.trim(),
+                    phoneNumber: phoneInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    message: msgTextarea.value.trim(),
+                    extraFields: [
+                        { label: 'Requirement / Service', value: requirementLabel }
+                    ]
+                });
 
-            setTimeout(() => {
+                enquiryForm.reset();
+                clearFieldError(nameInput, nameError);
+                clearFieldError(phoneInput, phoneError);
+                clearFieldError(emailInput, emailError);
+                clearFieldError(reqSelect, reqError);
+                clearFieldError(msgTextarea, msgError);
+
+                const popupDesc = document.querySelector('#submitSuccessPopup .submit-popup-desc');
+                if (popupDesc) {
+                    popupDesc.textContent = 'Thank you! Your enquiry has been submitted successfully. Our team will contact you shortly.';
+                }
+                showSuccessPopup();
+            } catch (err) {
+                showEnquiryErrorBanner('Unable to submit your enquiry at the moment. Please try again.');
+            } finally {
+                isEnquirySubmitting = false;
                 if (btn) {
                     btn.innerHTML = originalHTML;
                     btn.style.background = '';
                     btn.disabled = false;
                 }
-            }, 3000);
+            }
         });
     }
 
     // --- 5. FIXED ACTION BUTTONS ---
     const actionBtnsHTML = `
         <div class="fixed-action-btns">
-            <a href="https://wa.me/919960000228" target="_blank" class="action-btn whatsapp-btn" title="Chat on WhatsApp">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" title="Chat with ASK Elevators on WhatsApp" style="width: 30px; height: 30px;">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sbhalerao6728@gmail.com" target="_blank" rel="noopener noreferrer" class="action-btn mail-btn" title="Email Us">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             </a>
             <a href="tel:+919960000228" class="action-btn call-btn" title="Call Us">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </a>
-            <button id="scrollToTop" class="action-btn top-btn" title="Scroll to Top">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-            </button>
+            <a href="https://wa.me/919960000228" target="_blank" rel="noopener noreferrer" class="action-btn whatsapp-btn" title="Chat on WhatsApp">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" title="Chat with ASK Elevators on WhatsApp" style="width: 26px; height: 26px;">
+            </a>
         </div>
+        <button id="scrollToTop" class="action-btn top-btn" title="Scroll to Top">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
     `;
     document.body.insertAdjacentHTML('beforeend', actionBtnsHTML);
 
@@ -1068,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = wrapper.querySelector('.locations-serve-card');
             const textSpan = bar.querySelector('.toggle-text');
             const isCollapsed = bar.classList.toggle('collapsed');
-            
+
             if (card) {
                 card.classList.toggle('collapsed', isCollapsed);
             }
@@ -1220,5 +1275,271 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initReviewsCarousel();
+
+    // --- 15. WHATSAPP ENQUIRY MODAL & WEBSITE INTERACTION TRACKING ---
+    function initMindAxisWhatsAppAndTracking() {
+        const waNumber = (window.MINDAXIS_CONFIG && window.MINDAXIS_CONFIG.businessWhatsAppNumber) || '919960000228';
+        let pendingCustomMessage = '';
+        let isWaSubmitting = false;
+
+        const waModalHTML = `
+            <div class="wa-modal-backdrop" id="waEnquiryModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle" aria-hidden="true">
+                <div class="wa-modal-box">
+                    <button type="button" class="wa-modal-close" id="waModalCloseBtn" aria-label="Close WhatsApp enquiry modal">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                    <div class="wa-modal-header">
+                        <div class="wa-modal-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width: 24px; height: 24px;">
+                        </div>
+                        <div>
+                            <h3 class="wa-modal-title" id="waModalTitle">Chat on WhatsApp</h3>
+                            <p class="wa-modal-subtitle">Share your details to start a WhatsApp chat with ASK Elevators</p>
+                        </div>
+                    </div>
+                    <form id="waEnquiryForm" class="wa-modal-form" novalidate>
+                        <div class="wa-modal-field">
+                            <label for="waName">Full Name</label>
+                            <input type="text" id="waName" placeholder="Enter your full name" required autocomplete="name">
+                            <div class="wa-modal-field-error" id="waNameError">Please enter your full name (letters only).</div>
+                        </div>
+                        <div class="wa-modal-field">
+                            <label for="waPhone">Phone Number</label>
+                            <input type="tel" id="waPhone" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="numeric" required autocomplete="tel">
+                            <div class="wa-modal-field-error" id="waPhoneError">Please enter a valid 10-digit phone number.</div>
+                        </div>
+                        <div class="wa-modal-field">
+                            <label for="waService">Service / Requirement</label>
+                            <select id="waService" required>
+                                <option value="" disabled selected>Select Service / Product</option>
+                                <option value="Passenger Lifts">Passenger Lifts</option>
+                                <option value="Home / Residential Lifts">Home / Residential Lifts</option>
+                                <option value="Hospital / Stretcher Lifts">Hospital / Stretcher Lifts</option>
+                                <option value="Goods / Freight Lifts">Goods / Freight Lifts</option>
+                                <option value="Hydraulic Lifts">Hydraulic Lifts</option>
+                                <option value="M.R.L Lifts">M.R.L Lifts</option>
+                                <option value="Car Lifts & Stack Parking">Car Lifts & Stack Parking</option>
+                                <option value="Dumbwaiters & Escalators">Dumbwaiters & Escalators</option>
+                                <option value="Lift Maintenance & AMC">Lift Maintenance & AMC</option>
+                                <option value="Lift Repair & Modernization">Lift Repair & Modernization</option>
+                                <option value="General Enquiry">General Enquiry</option>
+                            </select>
+                            <div class="wa-modal-field-error" id="waServiceError">Please select a service or requirement.</div>
+                        </div>
+                        <div class="crm-error-banner" id="waModalErrorBanner" role="alert"></div>
+                        <button type="submit" class="wa-modal-submit-btn" id="waModalSubmitBtn">
+                            <span>Continue to WhatsApp &rarr;</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', waModalHTML);
+
+        const waModal = document.getElementById('waEnquiryModal');
+        const waCloseBtn = document.getElementById('waModalCloseBtn');
+        const waForm = document.getElementById('waEnquiryForm');
+        const waNameInput = document.getElementById('waName');
+        const waPhoneInput = document.getElementById('waPhone');
+        const waServiceSelect = document.getElementById('waService');
+        const waNameError = document.getElementById('waNameError');
+        const waPhoneError = document.getElementById('waPhoneError');
+        const waServiceError = document.getElementById('waServiceError');
+        const waErrorBanner = document.getElementById('waModalErrorBanner');
+        const waSubmitBtn = document.getElementById('waModalSubmitBtn');
+
+        function inferPageService(triggerLink) {
+            try {
+                const href = triggerLink.getAttribute('href') || '';
+                const url = new URL(href, window.location.origin);
+                const textParam = url.searchParams.get('text');
+                if (textParam) {
+                    pendingCustomMessage = textParam.trim();
+                } else {
+                    pendingCustomMessage = '';
+                }
+            } catch (_) {
+                pendingCustomMessage = '';
+            }
+
+            const detailTitle = document.getElementById('detailTitle');
+            const h1 = document.querySelector('main h1');
+            const candidate = (detailTitle && detailTitle.textContent.trim()) || (h1 && h1.textContent.trim()) || '';
+
+            if (candidate && !/ask elevators|elevating|contact|about|gallery|products/i.test(candidate)) {
+                let existingOpt = Array.from(waServiceSelect.options).find(
+                    (opt) => opt.value.toLowerCase() === candidate.toLowerCase()
+                );
+                if (!existingOpt) {
+                    existingOpt = document.createElement('option');
+                    existingOpt.value = candidate;
+                    existingOpt.textContent = candidate;
+                    waServiceSelect.insertBefore(existingOpt, waServiceSelect.options[1] || null);
+                }
+                waServiceSelect.value = existingOpt.value;
+            }
+        }
+
+        function openWaModal(triggerLink) {
+            if (!waModal) return;
+            waErrorBanner.classList.remove('visible');
+            waErrorBanner.innerHTML = '';
+            waNameError.classList.remove('visible');
+            waPhoneError.classList.remove('visible');
+            waServiceError.classList.remove('visible');
+            inferPageService(triggerLink);
+            waModal.classList.add('active');
+            waModal.setAttribute('aria-hidden', 'false');
+            if (waNameInput) waNameInput.focus();
+        }
+
+        function closeWaModal() {
+            if (!waModal) return;
+            waModal.classList.remove('active');
+            waModal.setAttribute('aria-hidden', 'true');
+        }
+
+        if (waCloseBtn) waCloseBtn.addEventListener('click', closeWaModal);
+        if (waModal) {
+            waModal.addEventListener('click', (e) => {
+                if (e.target === waModal) closeWaModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && waModal && waModal.classList.contains('active')) {
+                closeWaModal();
+            }
+        });
+
+        if (waPhoneInput) {
+            waPhoneInput.addEventListener('input', () => {
+                waPhoneInput.value = waPhoneInput.value.replace(/[^0-9]/g, '').slice(0, 10);
+                if (/^[0-9]{10}$/.test(waPhoneInput.value)) waPhoneError.classList.remove('visible');
+            });
+        }
+        if (waNameInput) {
+            waNameInput.addEventListener('input', () => {
+                if (/^[A-Za-z\s]+$/.test(waNameInput.value.trim())) waNameError.classList.remove('visible');
+            });
+        }
+        if (waServiceSelect) {
+            waServiceSelect.addEventListener('change', () => {
+                if (waServiceSelect.value) waServiceError.classList.remove('visible');
+            });
+        }
+
+        function buildWhatsAppUrl(name, phone, service) {
+            const baseText = pendingCustomMessage
+                ? `${pendingCustomMessage}\n\nName: ${name}\nPhone: ${phone}\nService: ${service}`
+                : `Hello ASK Elevators, my name is ${name} (${phone}). I am interested in: ${service}.`;
+            return `https://wa.me/${waNumber}?text=${encodeURIComponent(baseText)}`;
+        }
+
+        if (waForm) {
+            waForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (isWaSubmitting) return;
+
+                waErrorBanner.classList.remove('visible');
+                waErrorBanner.innerHTML = '';
+
+                const name = waNameInput ? waNameInput.value.trim() : '';
+                const phone = waPhoneInput ? waPhoneInput.value.trim() : '';
+                const service = waServiceSelect ? waServiceSelect.value.trim() : '';
+
+                let valid = true;
+                if (!name || !/^[A-Za-z\s]+$/.test(name)) {
+                    waNameError.classList.add('visible');
+                    valid = false;
+                } else {
+                    waNameError.classList.remove('visible');
+                }
+                if (!/^[0-9]{10}$/.test(phone)) {
+                    waPhoneError.classList.add('visible');
+                    valid = false;
+                } else {
+                    waPhoneError.classList.remove('visible');
+                }
+                if (!service) {
+                    waServiceError.classList.add('visible');
+                    valid = false;
+                } else {
+                    waServiceError.classList.remove('visible');
+                }
+
+                if (!valid) return;
+
+                const waUrl = buildWhatsAppUrl(name, phone, service);
+                const waWindow = window.open('', '_blank', 'noopener,noreferrer');
+
+                isWaSubmitting = true;
+                const originalText = waSubmitBtn.innerHTML;
+                waSubmitBtn.innerHTML = '<span>Connecting...</span>';
+                waSubmitBtn.disabled = true;
+
+                try {
+                    if (!window.MindAxisCRM) {
+                        throw new Error('CRM client unavailable');
+                    }
+                    await window.MindAxisCRM.submitWhatsAppEnquiry({
+                        name,
+                        phoneNumber: phone,
+                        service
+                    });
+
+                    if (waWindow && !waWindow.closed) {
+                        waWindow.location.href = waUrl;
+                    } else {
+                        window.open(waUrl, '_blank', 'noopener,noreferrer');
+                    }
+                    waForm.reset();
+                    closeWaModal();
+                } catch (err) {
+                    if (waWindow && !waWindow.closed) {
+                        waWindow.close();
+                    }
+                    waErrorBanner.innerHTML =
+                        `Unable to save your enquiry to our CRM at the moment. Please try again, or <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="wa-fallback-link">continue to WhatsApp directly</a>.`;
+                    waErrorBanner.classList.add('visible');
+                } finally {
+                    isWaSubmitting = false;
+                    waSubmitBtn.innerHTML = originalText;
+                    waSubmitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Global delegated click listener for WhatsApp modal + interaction tracking
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            if (!link) return;
+            if (link.classList.contains('wa-fallback-link')) return;
+
+            const href = (link.getAttribute('href') || '').trim();
+            if (!href) return;
+
+            const isWhatsApp = /wa\.me|api\.whatsapp\.com/i.test(href);
+            const isCall = /^tel:/i.test(href);
+            const isEmail = /^mailto:/i.test(href) || /mail\.google\.com\/mail/i.test(href) || link.classList.contains('mail-btn');
+
+            if (isWhatsApp) {
+                e.preventDefault();
+                if (window.MindAxisCRM) {
+                    window.MindAxisCRM.trackInteraction('WhatsAppClick');
+                }
+                openWaModal(link);
+            } else if (isCall) {
+                if (window.MindAxisCRM) {
+                    window.MindAxisCRM.trackInteraction('CallClick');
+                }
+            } else if (isEmail) {
+                if (window.MindAxisCRM) {
+                    window.MindAxisCRM.trackInteraction('EmailClick');
+                }
+            }
+        });
+    }
+
+    initMindAxisWhatsAppAndTracking();
 
 });

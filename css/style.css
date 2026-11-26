@@ -2918,6 +2918,7 @@ section.products.reveal.active,
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 20px !important;
     }
+
     .masonry-item {
         height: 280px !important;
     }
@@ -2928,6 +2929,7 @@ section.products.reveal.active,
         grid-template-columns: 1fr !important;
         gap: 16px !important;
     }
+
     .masonry-item {
         height: 260px !important;
     }
@@ -3156,58 +3158,88 @@ section.products.reveal.active,
 }
 
 /* =========================================
-   FIXED ACTION BUTTONS
+   FIXED ACTION BUTTONS (Right-Edge White Dock)
 ========================================= */
 .fixed-action-btns {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px 12px 12px;
+    background: #ffffff;
+    border-radius: 32px 0 0 32px;
+    box-shadow: -4px 4px 24px rgba(0, 0, 0, 0.12);
     z-index: 9999;
 }
 
 .action-btn {
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--white);
-    box-shadow: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
     text-decoration: none;
     border: none;
     outline: none;
 }
 
 .action-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: none;
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .whatsapp-btn {
     background-color: #25D366;
 }
 
+.mail-btn,
 .call-btn {
     background-color: var(--primary-blue);
 }
 
 .top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
     background-color: var(--primary-red);
+    z-index: 9999;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(20px);
+    transform: translateY(15px);
+    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.25s ease;
 }
 
 .top-btn.visible {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .fixed-action-btns {
+        padding: 10px 8px 10px 10px;
+        gap: 10px;
+        border-radius: 28px 0 0 28px;
+    }
+
+    .action-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .top-btn {
+        bottom: 18px;
+        right: 16px;
+    }
 }
 
 /* =========================================
@@ -4563,4 +4595,201 @@ section {
     border-radius: 5px;
     background: #f1f5f9;
     transition: background 0.2s ease;
+}
+
+/* =========================================
+   MINDAXIS CRM STATUS BANNERS & WHATSAPP MODAL
+========================================= */
+.crm-error-banner,
+.crm-success-banner {
+    display: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+.crm-error-banner.visible {
+    display: block;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.crm-success-banner.visible {
+    display: block;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.wa-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 25, 44, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 10050;
+}
+
+.wa-modal-backdrop.active {
+    display: flex;
+}
+
+.wa-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    animation: waModalFadeIn 0.22s ease;
+}
+
+@keyframes waModalFadeIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wa-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wa-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.wa-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-right: 32px;
+}
+
+.wa-modal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wa-modal-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.wa-modal-subtitle {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.wa-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wa-modal-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.wa-modal-field input,
+.wa-modal-field select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: #0f172a;
+    background: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.wa-modal-field input:focus,
+.wa-modal-field select:focus {
+    border-color: #25D366;
+    background: #ffffff;
+}
+
+.wa-modal-field-error {
+    display: none;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #dc2626;
+}
+
+.wa-modal-field-error.visible {
+    display: block;
+}
+
+.wa-modal-submit-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #25D366;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wa-modal-submit-btn:hover:not(:disabled) {
+    background: #1ebe5b;
+    transform: translateY(-1px);
+}
+
+.wa-modal-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.wa-fallback-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #0f766e;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 13px;
 }
