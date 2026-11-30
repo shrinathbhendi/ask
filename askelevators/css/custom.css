@@ -2120,7 +2120,7 @@
     padding: 14px 24px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     cursor: pointer;
     box-shadow: 0 4px 16px rgba(24, 98, 240, 0.25);
     transition: background 0.25s ease, box-shadow 0.25s ease;
