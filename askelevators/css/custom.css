@@ -2113,7 +2113,7 @@
 
 .locations-toggle-bar {
     width: 100%;
-    background: #1862F0;
+    background: #38bdf8;
     color: #FFFFFF;
     border: none;
     border-radius: 8px;
@@ -2122,7 +2122,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(24, 98, 240, 0.25);
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
     transition: background 0.25s ease, box-shadow 0.25s ease;
     outline: none;
     user-select: none;
@@ -2130,8 +2130,8 @@
 }
 
 .locations-toggle-bar:hover {
-    background: #0f4ec8;
-    box-shadow: 0 6px 20px rgba(24, 98, 240, 0.35);
+    background: #0ea5e9;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
 }
 
 .locations-bar-left {
